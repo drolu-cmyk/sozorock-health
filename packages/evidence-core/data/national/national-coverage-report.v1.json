@@ -1,7 +1,7 @@
 {
   "schemaVersion": "sozorock.national-coverage-report.v1",
-  "generatedAt": "2026-07-23T00:00:00.000Z",
-  "snapshotId": "snapshot:1ca229a06b3368ccb33a9ea46f4f5671b67678c5679f5edb36cd475e6b970f8a",
+  "generatedAt": "2026-11-30T20:17:45.185Z",
+  "snapshotId": "snapshot:cba322e9bdab8e570b8e411dd833a9248c851def01dc8cc8c831936262d5a610",
   "authoritativeCountyCount": 3144,
   "loadedCountyCount": 3144,
   "searchableCountyCount": 3144,
@@ -362,43 +362,43 @@
   "randomStateSample": [
     {
       "state": "AL",
-      "geoid": "01109",
-      "name": "Pike County"
+      "geoid": "01083",
+      "name": "Limestone County"
     },
     {
       "state": "AK",
-      "geoid": "02198",
-      "name": "Prince of Wales-Hyder Census Area"
+      "geoid": "02290",
+      "name": "Yukon-Koyukuk Census Area"
     },
     {
       "state": "AZ",
-      "geoid": "04017",
-      "name": "Navajo County"
+      "geoid": "04003",
+      "name": "Cochise County"
     },
     {
       "state": "AR",
-      "geoid": "05109",
-      "name": "Pike County"
+      "geoid": "05087",
+      "name": "Madison County"
     },
     {
       "state": "CA",
-      "geoid": "06093",
-      "name": "Siskiyou County"
+      "geoid": "06099",
+      "name": "Stanislaus County"
     },
     {
       "state": "CO",
-      "geoid": "08051",
-      "name": "Gunnison County"
+      "geoid": "08061",
+      "name": "Kiowa County"
     },
     {
       "state": "CT",
-      "geoid": "09150",
-      "name": "Northeastern Connecticut Planning Region"
+      "geoid": "09160",
+      "name": "Northwest Hills Planning Region"
     },
     {
       "state": "DE",
-      "geoid": "10001",
-      "name": "Kent County"
+      "geoid": "10003",
+      "name": "New Castle County"
     },
     {
       "state": "DC",
@@ -407,13 +407,13 @@
     },
     {
       "state": "FL",
-      "geoid": "12021",
-      "name": "Collier County"
+      "geoid": "12075",
+      "name": "Levy County"
     },
     {
       "state": "GA",
-      "geoid": "13035",
-      "name": "Butts County"
+      "geoid": "13131",
+      "name": "Grady County"
     },
     {
       "state": "HI",
@@ -422,83 +422,83 @@
     },
     {
       "state": "ID",
-      "geoid": "16029",
-      "name": "Caribou County"
+      "geoid": "16083",
+      "name": "Twin Falls County"
     },
     {
       "state": "IL",
-      "geoid": "17181",
-      "name": "Union County"
+      "geoid": "17081",
+      "name": "Jefferson County"
     },
     {
       "state": "IN",
-      "geoid": "18049",
-      "name": "Fulton County"
+      "geoid": "18103",
+      "name": "Miami County"
     },
     {
       "state": "IA",
-      "geoid": "19143",
-      "name": "Osceola County"
+      "geoid": "19075",
+      "name": "Grundy County"
     },
     {
       "state": "KS",
-      "geoid": "20039",
-      "name": "Decatur County"
+      "geoid": "20051",
+      "name": "Ellis County"
     },
     {
       "state": "KY",
-      "geoid": "21103",
-      "name": "Henry County"
+      "geoid": "21221",
+      "name": "Trigg County"
     },
     {
       "state": "LA",
-      "geoid": "22039",
-      "name": "Evangeline Parish"
+      "geoid": "22047",
+      "name": "Iberville Parish"
     },
     {
       "state": "ME",
-      "geoid": "23011",
-      "name": "Kennebec County"
+      "geoid": "23029",
+      "name": "Washington County"
     },
     {
       "state": "MD",
-      "geoid": "24023",
-      "name": "Garrett County"
+      "geoid": "24045",
+      "name": "Wicomico County"
     },
     {
       "state": "MA",
-      "geoid": "25011",
-      "name": "Franklin County"
+      "geoid": "25021",
+      "name": "Norfolk County"
     },
     {
       "state": "MI",
-      "geoid": "26161",
-      "name": "Washtenaw County"
+      "geoid": "26119",
+      "name": "Montmorency County"
     },
     {
       "state": "MN",
-      "geoid": "27053",
-      "name": "Hennepin County"
+      "geoid": "27077",
+      "name": "Lake of the Woods County"
     },
     {
       "state": "MS",
-      "geoid": "28061",
-      "name": "Jasper County"
+      "geoid": "28051",
+      "name": "Holmes County"
     },
     {
       "state": "MO",
-      "geoid": "29179",
-      "name": "Reynolds County"
+      "geoid": "29137",
+      "name": "Monroe County"
     },
     {
       "state": "MT",
-      "geoid": "30063",
-      "name": "Missoula County"
+      "geoid": "30097",
+      "name": "Sweet Grass County"
     },
     {
       "state": "NE",
-      "geoid": "31123",
-      "name": "Morrill County"
+      "geoid": "31069",
+      "name": "Garden County"
     },
     {
       "state": "NV",
@@ -507,8 +507,8 @@
     },
     {
       "state": "NH",
-      "geoid": "33003",
-      "name": "Carroll County"
+      "geoid": "33005",
+      "name": "Cheshire County"
     },
     {
       "state": "NJ",
@@ -517,43 +517,43 @@
     },
     {
       "state": "NM",
-      "geoid": "35013",
-      "name": "Doña Ana County"
+      "geoid": "35005",
+      "name": "Chaves County"
     },
     {
       "state": "NY",
-      "geoid": "36007",
-      "name": "Broome County"
+      "geoid": "36061",
+      "name": "New York County"
     },
     {
       "state": "NC",
-      "geoid": "37145",
-      "name": "Person County"
+      "geoid": "37157",
+      "name": "Rockingham County"
     },
     {
       "state": "ND",
-      "geoid": "38035",
-      "name": "Grand Forks County"
+      "geoid": "38011",
+      "name": "Bowman County"
     },
     {
       "state": "OH",
-      "geoid": "39083",
-      "name": "Knox County"
+      "geoid": "39033",
+      "name": "Crawford County"
     },
     {
       "state": "OK",
-      "geoid": "40139",
-      "name": "Texas County"
+      "geoid": "40043",
+      "name": "Dewey County"
     },
     {
       "state": "OR",
-      "geoid": "41019",
-      "name": "Douglas County"
+      "geoid": "41043",
+      "name": "Linn County"
     },
     {
       "state": "PA",
-      "geoid": "42103",
-      "name": "Pike County"
+      "geoid": "42117",
+      "name": "Tioga County"
     },
     {
       "state": "RI",
@@ -562,58 +562,58 @@
     },
     {
       "state": "SC",
-      "geoid": "45035",
-      "name": "Dorchester County"
+      "geoid": "45091",
+      "name": "York County"
     },
     {
       "state": "SD",
-      "geoid": "46003",
-      "name": "Aurora County"
+      "geoid": "46099",
+      "name": "Minnehaha County"
     },
     {
       "state": "TN",
-      "geoid": "47093",
-      "name": "Knox County"
+      "geoid": "47101",
+      "name": "Lewis County"
     },
     {
       "state": "TX",
-      "geoid": "48255",
-      "name": "Karnes County"
+      "geoid": "48157",
+      "name": "Fort Bend County"
     },
     {
       "state": "UT",
-      "geoid": "49017",
-      "name": "Garfield County"
+      "geoid": "49053",
+      "name": "Washington County"
     },
     {
       "state": "VT",
-      "geoid": "50003",
-      "name": "Bennington County"
+      "geoid": "50021",
+      "name": "Rutland County"
     },
     {
       "state": "VA",
-      "geoid": "51067",
-      "name": "Franklin County"
+      "geoid": "51830",
+      "name": "Williamsburg city"
     },
     {
       "state": "WA",
-      "geoid": "53055",
-      "name": "San Juan County"
+      "geoid": "53033",
+      "name": "King County"
     },
     {
       "state": "WV",
-      "geoid": "54047",
-      "name": "McDowell County"
+      "geoid": "54041",
+      "name": "Lewis County"
     },
     {
       "state": "WI",
-      "geoid": "55135",
-      "name": "Waupaca County"
+      "geoid": "55033",
+      "name": "Dunn County"
     },
     {
       "state": "WY",
-      "geoid": "56007",
-      "name": "Carbon County"
+      "geoid": "56023",
+      "name": "Lincoln County"
     }
   ],
   "failures": []
