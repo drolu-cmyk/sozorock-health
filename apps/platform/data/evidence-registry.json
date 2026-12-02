@@ -54,7 +54,7 @@
       "freshness": {
         "checkedAt": "2026-07-14",
         "cadence": "On-demand lookup cached for up to seven days; committed state and county snapshot refreshed through the governed release workflow",
-        "snapshotGeneratedAt": "2026-07-14T02:50:00.196Z"
+        "snapshotGeneratedAt": "2026-12-02T08:05:27.560Z"
       },
       "coverage": {
         "scope": "50 states, the District of Columbia, and 3,144 current county equivalents in the committed release; supported subcounty geographies are queried from TIGERweb",
@@ -114,7 +114,7 @@
       "freshness": {
         "checkedAt": "2026-07-14",
         "cadence": "Release-based governed refresh",
-        "snapshotGeneratedAt": "2026-07-14T02:50:00.196Z"
+        "snapshotGeneratedAt": "2026-12-02T08:05:27.560Z"
       },
       "coverage": {
         "scope": "3,143 of 3,144 current county equivalents have a matched CDC PLACES row in the committed release",

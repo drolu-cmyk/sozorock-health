@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-14T02:50:00.196Z",
+  "generatedAt": "2026-12-02T08:05:27.560Z",
   "geography": {
     "source": "U.S. Census Bureau TIGERweb",
     "vintage": "January 1, 2025",
@@ -29,6 +29,6 @@
     "uniqueFips": 3144,
     "unmatchedCdcRows": 0,
     "planningIndexAvailable": 2956,
-    "sha256": "d7576653ed7f01c4c230ef673a8e8fd7adc73addc8822a7e4ffc67f96b5bd3ed"
+    "sha256": "9831bc7fcbce2578a9d7089d4bcfac72a94f4dbd5e031344906d255cc30d34ba"
   }
 }
