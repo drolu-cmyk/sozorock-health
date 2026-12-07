@@ -18,8 +18,8 @@
 | cdc-places | partially_available | 844 |
 | cdc-places | unavailable_from_source | 1 |
 | census-acs5 | available | 3,144 |
-| hrsa-workforce | available | 3,126 |
-| hrsa-workforce | unavailable_from_source | 18 |
+| hrsa-workforce | available | 3,115 |
+| hrsa-workforce | unavailable_from_source | 29 |
 | ahrf-workforce | available | 3,144 |
 | ahrq-clh | available | 3,144 |
 | local-planning-documents | not_yet_verified | 3,140 |

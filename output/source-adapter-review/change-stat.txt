@@ -1,0 +1,8 @@
+ .../data/national/acs-county-context.v1.json       |   2 +-
+ .../data/national/ahrf-county-context.v1.json      |   2 +-
+ .../data/national/ahrq-clh-county-context.v1.json  |   2 +-
+ .../data/national/county-evidence-snapshot.v1.json |   2 +-
+ .../data/national/hrsa-county-context.v1.json      |   2 +-
+ .../data/national/national-coverage-report.v1.json | 204 ++++++++++-----------
+ .../data/national/national-coverage-report.v1.md   |   4 +-
+ 7 files changed, 109 insertions(+), 109 deletions(-)

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "sozorock.national-coverage-report.v1",
-  "generatedAt": "2026-07-23T00:00:00.000Z",
-  "snapshotId": "snapshot:1ca229a06b3368ccb33a9ea46f4f5671b67678c5679f5edb36cd475e6b970f8a",
+  "generatedAt": "2026-12-07T20:49:05.168Z",
+  "snapshotId": "snapshot:db3f195a166c55c16fd6569374ac4af6765355171f3dfaf05460da9636b5b744",
   "authoritativeCountyCount": 3144,
   "loadedCountyCount": 3144,
   "searchableCountyCount": 3144,
@@ -19,8 +19,8 @@
       "available": 3144
     },
     "hrsa-workforce": {
-      "available": 3126,
-      "unavailable_from_source": 18
+      "available": 3115,
+      "unavailable_from_source": 29
     },
     "ahrf-workforce": {
       "available": 3144
@@ -362,43 +362,43 @@
   "randomStateSample": [
     {
       "state": "AL",
-      "geoid": "01109",
-      "name": "Pike County"
+      "geoid": "01101",
+      "name": "Montgomery County"
     },
     {
       "state": "AK",
-      "geoid": "02198",
-      "name": "Prince of Wales-Hyder Census Area"
+      "geoid": "02100",
+      "name": "Haines Borough"
     },
     {
       "state": "AZ",
-      "geoid": "04017",
-      "name": "Navajo County"
+      "geoid": "04003",
+      "name": "Cochise County"
     },
     {
       "state": "AR",
-      "geoid": "05109",
-      "name": "Pike County"
+      "geoid": "05141",
+      "name": "Van Buren County"
     },
     {
       "state": "CA",
-      "geoid": "06093",
-      "name": "Siskiyou County"
+      "geoid": "06049",
+      "name": "Modoc County"
     },
     {
       "state": "CO",
-      "geoid": "08051",
-      "name": "Gunnison County"
+      "geoid": "08121",
+      "name": "Washington County"
     },
     {
       "state": "CT",
-      "geoid": "09150",
-      "name": "Northeastern Connecticut Planning Region"
+      "geoid": "09110",
+      "name": "Capitol Planning Region"
     },
     {
       "state": "DE",
-      "geoid": "10001",
-      "name": "Kent County"
+      "geoid": "10005",
+      "name": "Sussex County"
     },
     {
       "state": "DC",
@@ -407,53 +407,53 @@
     },
     {
       "state": "FL",
-      "geoid": "12021",
-      "name": "Collier County"
+      "geoid": "12015",
+      "name": "Charlotte County"
     },
     {
       "state": "GA",
-      "geoid": "13035",
-      "name": "Butts County"
+      "geoid": "13071",
+      "name": "Colquitt County"
     },
     {
       "state": "HI",
-      "geoid": "15003",
-      "name": "Honolulu County"
+      "geoid": "15009",
+      "name": "Maui County"
     },
     {
       "state": "ID",
-      "geoid": "16029",
-      "name": "Caribou County"
+      "geoid": "16043",
+      "name": "Fremont County"
     },
     {
       "state": "IL",
-      "geoid": "17181",
-      "name": "Union County"
+      "geoid": "17203",
+      "name": "Woodford County"
     },
     {
       "state": "IN",
-      "geoid": "18049",
-      "name": "Fulton County"
+      "geoid": "18147",
+      "name": "Spencer County"
     },
     {
       "state": "IA",
-      "geoid": "19143",
-      "name": "Osceola County"
+      "geoid": "19189",
+      "name": "Winnebago County"
     },
     {
       "state": "KS",
-      "geoid": "20039",
-      "name": "Decatur County"
+      "geoid": "20151",
+      "name": "Pratt County"
     },
     {
       "state": "KY",
-      "geoid": "21103",
-      "name": "Henry County"
+      "geoid": "21195",
+      "name": "Pike County"
     },
     {
       "state": "LA",
-      "geoid": "22039",
-      "name": "Evangeline Parish"
+      "geoid": "22119",
+      "name": "Webster Parish"
     },
     {
       "state": "ME",
@@ -462,158 +462,158 @@
     },
     {
       "state": "MD",
-      "geoid": "24023",
-      "name": "Garrett County"
+      "geoid": "24510",
+      "name": "Baltimore city"
     },
     {
       "state": "MA",
-      "geoid": "25011",
-      "name": "Franklin County"
+      "geoid": "25027",
+      "name": "Worcester County"
     },
     {
       "state": "MI",
-      "geoid": "26161",
-      "name": "Washtenaw County"
+      "geoid": "26097",
+      "name": "Mackinac County"
     },
     {
       "state": "MN",
-      "geoid": "27053",
-      "name": "Hennepin County"
+      "geoid": "27169",
+      "name": "Winona County"
     },
     {
       "state": "MS",
-      "geoid": "28061",
-      "name": "Jasper County"
+      "geoid": "28147",
+      "name": "Walthall County"
     },
     {
       "state": "MO",
-      "geoid": "29179",
-      "name": "Reynolds County"
+      "geoid": "29185",
+      "name": "St. Clair County"
     },
     {
       "state": "MT",
-      "geoid": "30063",
-      "name": "Missoula County"
+      "geoid": "30047",
+      "name": "Lake County"
     },
     {
       "state": "NE",
-      "geoid": "31123",
-      "name": "Morrill County"
+      "geoid": "31127",
+      "name": "Nemaha County"
     },
     {
       "state": "NV",
-      "geoid": "32033",
-      "name": "White Pine County"
+      "geoid": "32003",
+      "name": "Clark County"
     },
     {
       "state": "NH",
-      "geoid": "33003",
-      "name": "Carroll County"
+      "geoid": "33015",
+      "name": "Rockingham County"
     },
     {
       "state": "NJ",
-      "geoid": "34035",
-      "name": "Somerset County"
+      "geoid": "34013",
+      "name": "Essex County"
     },
     {
       "state": "NM",
-      "geoid": "35013",
-      "name": "Doña Ana County"
+      "geoid": "35051",
+      "name": "Sierra County"
     },
     {
       "state": "NY",
-      "geoid": "36007",
-      "name": "Broome County"
+      "geoid": "36067",
+      "name": "Onondaga County"
     },
     {
       "state": "NC",
-      "geoid": "37145",
-      "name": "Person County"
+      "geoid": "37165",
+      "name": "Scotland County"
     },
     {
       "state": "ND",
-      "geoid": "38035",
-      "name": "Grand Forks County"
+      "geoid": "38083",
+      "name": "Sheridan County"
     },
     {
       "state": "OH",
-      "geoid": "39083",
-      "name": "Knox County"
+      "geoid": "39133",
+      "name": "Portage County"
     },
     {
       "state": "OK",
-      "geoid": "40139",
-      "name": "Texas County"
+      "geoid": "40025",
+      "name": "Cimarron County"
     },
     {
       "state": "OR",
-      "geoid": "41019",
-      "name": "Douglas County"
+      "geoid": "41061",
+      "name": "Union County"
     },
     {
       "state": "PA",
-      "geoid": "42103",
-      "name": "Pike County"
+      "geoid": "42031",
+      "name": "Clarion County"
     },
     {
       "state": "RI",
-      "geoid": "44009",
-      "name": "Washington County"
+      "geoid": "44005",
+      "name": "Newport County"
     },
     {
       "state": "SC",
-      "geoid": "45035",
-      "name": "Dorchester County"
+      "geoid": "45069",
+      "name": "Marlboro County"
     },
     {
       "state": "SD",
-      "geoid": "46003",
-      "name": "Aurora County"
+      "geoid": "46007",
+      "name": "Bennett County"
     },
     {
       "state": "TN",
-      "geoid": "47093",
-      "name": "Knox County"
+      "geoid": "47109",
+      "name": "McNairy County"
     },
     {
       "state": "TX",
-      "geoid": "48255",
-      "name": "Karnes County"
+      "geoid": "48479",
+      "name": "Webb County"
     },
     {
       "state": "UT",
-      "geoid": "49017",
-      "name": "Garfield County"
+      "geoid": "49011",
+      "name": "Davis County"
     },
     {
       "state": "VT",
-      "geoid": "50003",
-      "name": "Bennington County"
+      "geoid": "50009",
+      "name": "Essex County"
     },
     {
       "state": "VA",
-      "geoid": "51067",
-      "name": "Franklin County"
+      "geoid": "51520",
+      "name": "Bristol city"
     },
     {
       "state": "WA",
-      "geoid": "53055",
-      "name": "San Juan County"
+      "geoid": "53067",
+      "name": "Thurston County"
     },
     {
       "state": "WV",
-      "geoid": "54047",
-      "name": "McDowell County"
+      "geoid": "54023",
+      "name": "Grant County"
     },
     {
       "state": "WI",
-      "geoid": "55135",
-      "name": "Waupaca County"
+      "geoid": "55085",
+      "name": "Oneida County"
     },
     {
       "state": "WY",
-      "geoid": "56007",
-      "name": "Carbon County"
+      "geoid": "56025",
+      "name": "Natrona County"
     }
   ],
   "failures": []
