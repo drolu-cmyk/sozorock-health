@@ -1,0 +1,264 @@
+{
+  "en": {
+    "hero": {
+      "title": "Care shouldn’t be this hard to reach.",
+      "lead": "Too few providers can mean long trips and longer waits. Explore private visits, local screenings and sponsored primary care.",
+      "action": "Explore your options",
+      "secondary": ""
+    },
+    "offer": {
+      "title": "Help bring private visits home",
+      "body": "The Home-Based Health Equity Hub is in development. We’re looking for partners to help residents with mobility challenges connect with their own licensed providers from home using a SozoRock tablet by subscription.",
+      "action": "Discuss a partnership"
+    },
+    "privacy": {
+      "title": "Your provider. Your platform. A private place.",
+      "body": "Nothing stays on the SozoRock tablet. We never see your health information. Your visit and your record stay with your provider."
+    },
+    "sequence": {
+      "title": "See your provider at the library",
+      "steps": [
+        {
+          "title": "Reserve a private room",
+          "body": "Ask your library when a room is available for your telehealth visit."
+        },
+        {
+          "title": "Use your provider’s platform",
+          "body": "Sign in to your provider's own platform on a SozoRock tablet with secure Wi-Fi."
+        },
+        {
+          "title": "End your visit",
+          "body": "When the visit ends, nothing stays on the tablet. Your provider keeps your record."
+        }
+      ]
+    },
+    "panel": {
+      "title": "Review county evidence with CB-CAP",
+      "body": "County health departments and other public health teams can preview local evidence for a community health assessment through the County Based Community Access Platform (CB-CAP). The planning workspace is coming soon.",
+      "action": "Preview county evidence"
+    },
+    "person": {
+      "name": "Dr. Olu Adeyemo",
+      "role": "Director of Strategic Initiatives",
+      "body": "Dr. Olu Adeyemo wrote Health Systems Assurance and Rethinking Rural Governance."
+    },
+    "event": {
+      "title": "Bring Health Access Day to your community",
+      "body": "Mobile health clinics and vans bring licensed providers, screenings and health education to underserved communities. Translators and other professionals are on site.",
+      "action": "Request a Health Access Day"
+    },
+    "quote": {
+      "text": "BYOP means Bring Your Own Platform. You see your own licensed provider on the telehealth platform they already use.",
+      "credit": "The SozoRock Foundation, Inc. · Health Equity Initiative"
+    },
+    "band": {
+      "title": "Get help paying for primary care.",
+      "body": "New Yorkers living with a chronic condition may qualify for a sponsored direct primary care membership with Dr. Michael Purcell and Purcell Integrative Osteopathic Care. Direct primary care membership is not health insurance.",
+      "action": "Check eligibility"
+    },
+    "film": {
+      "title": "Find a private place for your visit",
+      "summary": "Follow a private telehealth visit from a library room to your licensed provider’s platform."
+    },
+    "form": {
+      "title": "Ask about sponsored primary care.",
+      "body": "Tell us how to reach you. Leave out medical, insurance and income details. Joining the interest list does not guarantee a place.",
+      "labels": [
+        "First name",
+        "Last name",
+        "County",
+        "Preferred contact method",
+        "Email or phone"
+      ],
+      "consent": "SozoRock may contact me about the Primary Care Access Program. I understand this does not enroll me.",
+      "action": "Send my request",
+      "receipt": "We received your request. We’ll contact you about eligibility and next steps. Joining the list does not guarantee a place.",
+      "retry": "We could not save your request. Your answers are still in the form. Please try again.",
+      "closed": "We cannot accept requests right now. For help, email contact@sozorockfoundation.org. Leave out medical details.",
+      "age": "I am 64 or younger.",
+      "resident": "I live in New York State."
+    },
+    "footer": {
+      "boundary": "SozoRock does not provide medical care. All care is delivered by licensed providers. Direct primary care membership is not health insurance.",
+      "update": "Updated December 2026"
+    },
+    "stat": {
+      "title": "What does a year of support cost?",
+      "value": "$4,320",
+      "meaning": "The annual budget per person covers membership, transportation help and health access education. Sponsors fund this support.",
+      "source": "SozoRock Health · Primary Care Access Program · October 25, 2026"
+    },
+    "chart": {
+      "title": "New York State trails the national share",
+      "unit": "Share of primary care workforce need met in designated shortage areas",
+      "rows": [
+        [
+          "New York State",
+          35.42
+        ],
+        [
+          "United States",
+          46.75
+        ]
+      ],
+      "source": "HRSA · Designated Health Professional Shortage Areas Statistics · Table 3 · September 30, 2026",
+      "limits": "The measure compares available physicians with the number needed to remove a shortage designation. It cannot tell you when an appointment is available. The national figure includes New York State."
+    },
+    "county": {
+      "title": "Find a county designation",
+      "hint": "Enter a county or state",
+      "noResults": "No matching names. Try a different spelling.",
+      "empty": "Choose a county",
+      "heading": "Primary care shortage designations",
+      "legend": [
+        "No match",
+        "Population only",
+        "Part of a county",
+        "Whole county"
+      ],
+      "counts": [
+        555,
+        1596,
+        182,
+        811
+      ],
+      "other": "No match does not mean every resident can get care. A designation can apply to one group or part of a county. It does not tell you how soon you can see a provider.",
+      "col": "Counties and equivalents",
+      "credit": "HRSA · Primary Care HPSAs · December 12, 2026",
+      "boundary": "U.S. Census Bureau · County boundaries · May 2026",
+      "highlight": "Hamilton County, New York State",
+      "scope": "Whole or partial geographic designations take priority over population designations. Facility records and territories are excluded."
+    }
+  },
+  "es": {
+    "hero": {
+      "title": "¿Le queda lejos la atención médica?",
+      "lead": "Si faltan profesionales, el viaje es largo o la espera se prolonga, conozca las opciones de SozoRock Health.",
+      "action": "Ver opciones de atención",
+      "secondary": ""
+    },
+    "offer": {
+      "title": "Ayúdenos a llevar la consulta a casa",
+      "body": "Estamos desarrollando el Health Equity Hub en casa. Buscamos colaboradores para que las personas con movilidad limitada puedan consultar a su profesional de salud con licencia desde casa con una tableta de SozoRock por suscripción.",
+      "action": "Hablar sobre cómo colaborar"
+    },
+    "privacy": {
+      "title": "Su proveedor. Su plataforma. Un lugar privado.",
+      "body": "No queda nada en la tableta de SozoRock. Nunca vemos su información de salud. Su consulta y su expediente quedan en manos de su proveedor."
+    },
+    "sequence": {
+      "title": "Consulte a su proveedor desde la biblioteca",
+      "steps": [
+        {
+          "title": "Reserve una sala privada",
+          "body": "Pregunte en su biblioteca cuándo hay una sala disponible para su consulta por telesalud."
+        },
+        {
+          "title": "Use la plataforma de su proveedor",
+          "body": "Inicie sesión en la plataforma de su proveedor desde una tableta de SozoRock con wifi seguro."
+        },
+        {
+          "title": "Termine la consulta",
+          "body": "Al terminar la consulta, no queda nada en la tableta. Su proveedor conserva su expediente."
+        }
+      ]
+    },
+    "panel": {
+      "title": "Consulte datos del condado con CB-CAP",
+      "body": "Los departamentos de salud de los condados y otros equipos de salud pública pueden consultar datos en County Based Community Access Platform (CB-CAP). Revise las fuentes y las fechas para evaluar las necesidades de su comunidad. Próximamente se abrirá el espacio de planificación.",
+      "action": "Ver los datos del condado"
+    },
+    "person": {
+      "name": "Dr. Olu Adeyemo",
+      "role": "Director de Iniciativas Estratégicas",
+      "body": "El Dr. Olu Adeyemo es autor de Health Systems Assurance y Rethinking Rural Governance."
+    },
+    "event": {
+      "title": "Organice una jornada de salud en su comunidad",
+      "body": "Health Access Day lleva clínicas y unidades móviles a comunidades con poco acceso a la atención médica. Profesionales con licencia ofrecen pruebas de detección y educación para la salud. También participan traductores y otros profesionales.",
+      "action": "Solicitar una jornada de salud"
+    },
+    "quote": {
+      "text": "BYOP significa Bring Your Own Platform. Su proveedor de salud con licencia le atiende por la misma plataforma de telesalud que ya utiliza.",
+      "credit": "The SozoRock Foundation, Inc. · Iniciativa de Equidad en Salud"
+    },
+    "band": {
+      "title": "¿Necesita ayuda para pagar la atención primaria?",
+      "body": "Si vive en el estado de Nueva York y tiene una enfermedad crónica, podría recibir una membresía patrocinada de atención primaria directa con el Dr. Michael Purcell y Purcell Integrative Osteopathic Care. La membresía no es un seguro médico.",
+      "action": "Ver los requisitos"
+    },
+    "film": {
+      "title": "Encuentre un lugar privado para su consulta",
+      "summary": "Vea cómo conectarse con su proveedor desde una sala privada de la biblioteca."
+    },
+    "form": {
+      "title": "Reciba información sobre atención primaria patrocinada",
+      "body": "Indíquenos cómo comunicarnos con usted. No incluya datos médicos, del seguro ni de sus ingresos. Anotarse en la lista de interés no garantiza un lugar.",
+      "labels": [
+        "Nombre",
+        "Apellido",
+        "Condado",
+        "Cómo prefiere que le contacten",
+        "Correo electrónico o teléfono"
+      ],
+      "consent": "Autorizo a SozoRock a comunicarse conmigo sobre el Programa de Acceso a la Atención Primaria. Entiendo que anotarme en esta lista no me inscribe en el programa.",
+      "action": "Enviar mi solicitud",
+      "receipt": "Recibimos su solicitud. Nos comunicaremos con usted para explicarle los requisitos y los próximos pasos. Anotarse en la lista no garantiza un lugar.",
+      "retry": "No pudimos guardar su solicitud. Sus datos siguen en el formulario. Inténtelo de nuevo.",
+      "closed": "Por ahora no podemos recibir solicitudes. Si necesita ayuda, escriba a contact@sozorockfoundation.org sin incluir datos médicos.",
+      "age": "Tengo 64 años o menos.",
+      "resident": "Vivo en el estado de Nueva York."
+    },
+    "footer": {
+      "boundary": "SozoRock no presta atención médica. Toda la atención está a cargo de profesionales con licencia. La membresía de atención primaria directa no es un seguro médico.",
+      "update": "Actualizado en diciembre de 2026"
+    },
+    "stat": {
+      "title": "¿Cuánto cuesta un año de apoyo?",
+      "value": "$4,320",
+      "meaning": "El presupuesto anual por persona cubre la membresía, la ayuda con el transporte y la orientación para acceder a los servicios de salud. Los patrocinadores financian este apoyo.",
+      "source": "SozoRock Health · Programa de Acceso a la Atención Primaria · 25 de octubre de 2026"
+    },
+    "chart": {
+      "title": "Nueva York queda por debajo del promedio nacional",
+      "unit": "Porcentaje de la necesidad de médicos de atención primaria cubierta en zonas con escasez reconocida",
+      "rows": [
+        [
+          "Estado de Nueva York",
+          35.42
+        ],
+        [
+          "Estados Unidos",
+          46.75
+        ]
+      ],
+      "source": "HRSA · Estadísticas de zonas con escasez de profesionales de salud · Tabla 3 · 30 de septiembre de 2026",
+      "limits": "La cifra compara los médicos disponibles con los necesarios para dejar de considerar que hay escasez en la zona. No indica cuándo habrá una cita. El dato nacional incluye al estado de Nueva York."
+    },
+    "county": {
+      "title": "Consulte la clasificación de un condado",
+      "hint": "Escriba un condado o un estado",
+      "noResults": "No se encontró ese nombre. Revise la ortografía.",
+      "empty": "Elija un condado",
+      "heading": "Zonas con escasez de atención primaria",
+      "legend": [
+        "Sin coincidencia",
+        "Solo un grupo",
+        "Parte del condado",
+        "Todo el condado"
+      ],
+      "counts": [
+        555,
+        1596,
+        182,
+        811
+      ],
+      "other": "Aunque no haya coincidencia, puede ser difícil conseguir atención. La clasificación puede referirse a un grupo o a parte de un condado. No indica cuánto tardará en conseguir una cita.",
+      "col": "Condados y equivalentes",
+      "credit": "HRSA · Escasez de atención primaria · 12 de diciembre de 2026",
+      "boundary": "Oficina del Censo de EE. UU. · Límites de los condados · Mayo de 2026",
+      "highlight": "Condado de Hamilton, estado de Nueva York",
+      "scope": "Las designaciones geográficas tienen prioridad sobre las de grupos específicos. Se excluyen los territorios y los registros de centros médicos."
+    }
+  }
+}
