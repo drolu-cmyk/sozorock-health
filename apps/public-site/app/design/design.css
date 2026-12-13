@@ -45,17 +45,18 @@ body:has(.sr-kit) { margin: 0; padding: 0; background: #fff }
 }
 .sr-kit a:visited { color: inherit }
 .sr-kit :is(a, button, summary):hover { color: var(--accent) }
-.sr-kit :is(button, a, summary, input, textarea, select):focus-visible {
-  outline: 3px solid var(--accent); outline-offset: 4px;
+.sr-kit :focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 4px; box-shadow: none;
 }
+.sr-kit main:focus-visible { outline-color: var(--ice); outline-offset: -3px }
 .sr-kit button:disabled { cursor: default }
 .sr-kit .skip-link, .sr-kit .sr-access {
   position: absolute; top: 0; left: 0; width: 1px; height: 1px; min-height: 0;
-  clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+  clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0; padding: 0;
 }
 .sr-kit .skip-link:focus {
   clip-path: none; width: auto; height: auto; z-index: 15; left: 1rem; top: 1rem;
-  color: var(--ink); padding: 1rem; background: var(--paper);
+  color: var(--ink); padding: 1rem; background: var(--paper); outline-offset: -5px;
 }
 .sr-kit :is(h1, h2, h3, blockquote, .sr-feature) {
   text-wrap: balance; letter-spacing: -.039em; max-width: none;
