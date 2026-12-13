@@ -45,18 +45,30 @@ function shape(c, rings, col, ratio = 1) {
     }
     c.fill('evenodd');
 }
-// County rings are already projected. Limit the backing store to about 9 MB.
+// Prepare the national image in short batches. Keep the sourced summary in
+// place until the last county has been painted, even on a slow device.
 let cache;
-function mapView(c, t) {
-    if (!cache) {
-        cache = document.createElement('canvas');
-        cache.width = 1920;
-        cache.height = 1200;
-        const m = cache.getContext('2d');
-        m.scale(.8, .8);
-        for (const [, v, r] of counties.rows)
-            shape(m, r, [deep, blue, lake, mid, deep][v], .975);
+async function prepareMap(rows, signal) {
+    if (cache) return;
+    const layer = document.createElement('canvas');
+    layer.width = 1920;
+    layer.height = 1200;
+    const m = layer.getContext('2d');
+    if (!m) return;
+    m.scale(.8, .8);
+    const colors = [deep, blue, lake, mid];
+    let deadline = performance.now() + 5;
+    for (const [, v, r] of rows) {
+        shape(m, r, colors[v], .975);
+        if (performance.now() < deadline) continue;
+        if (window.scheduler?.yield) await window.scheduler.yield();
+        else await new Promise(resolve => setTimeout(resolve, 0));
+        if (signal.aborted) return;
+        deadline = performance.now() + 5;
     }
+    cache = layer;
+}
+function mapView(c, t) {
     const z = 1 + 5.15 * t, k = .29 * z;
     c.save();
     c.translate(370, 311);
@@ -231,10 +243,12 @@ async function setupArt(figure, signal, reduced) {
   }
   try {
     counties = await countyData();
+    if (signal.aborted) return;
+    await prepareMap(counties.rows, signal);
   } catch {
     return; // The HTML summary and source stay visible.
   }
-  if (signal.aborted) return;
+  if (signal.aborted || !cache) return;
   sizeCanvas();
   draw();
   if ("ResizeObserver" in window) {
