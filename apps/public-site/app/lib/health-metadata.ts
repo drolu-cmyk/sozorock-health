@@ -10,12 +10,6 @@ export const healthSocialImage = {
   height: 630,
   alt: "SozoRock Health. Care is too few, too far and too hard to reach. We help change all three.",
 };
-export const programSocialImage = {
-  url: "/social/primary-care-access-2027.png",
-  width: 1200,
-  height: 630,
-  alt: "SozoRock Health. Primary Care Access Program for up to 25 New Yorkers, beginning January 2027.",
-};
 
 function languageAlternates(path: string): Metadata["alternates"] {
   const english = path === "/es" ? "/" : path.replace(/^\/es\//, "/");
