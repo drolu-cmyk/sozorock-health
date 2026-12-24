@@ -5,10 +5,10 @@ import { useRef, useState } from "react";
 const MESSAGE_LIMIT = 2000;
 
 export const AUDIENCES = [
-  { key: "residents", who: "Residents", what: "Join the interest list for a sponsored year of primary care.", cta: "Join the interest list", href: "/interest" },
+  { key: "residents", who: "Residents", what: "Join the interest list for a year of primary care.", cta: "Join the interest list", href: "/interest" },
   { key: "providers", who: "Providers", what: "Reach patients who struggle to get to you.", cta: "Tell us about your practice", title: "Tell us about your practice.", lead: "Residents use your own platform, so records, consent and medical decisions stay with you.", prompt: "Your practice, where you serve and how you would like to work together" },
   { key: "counties", who: "Counties and public agencies", what: "Use local data in your community health plan, or request a Health Access Day.", cta: "Plan with us", title: "Plan with us.", lead: "Tell us about your county’s health priorities. We share only non-identifying, aggregate data.", prompt: "Your county or agency, your health priorities and what you need" },
-  { key: "funders", who: "Funders", what: "Support access where need is highest, with reports you can use.", cta: "Fund the work", title: "Fund the work.", lead: "Tell us what you fund and where. We will share the program budget, timeline and reporting schedule.", prompt: "Your focus areas, regions and timing" },
+  { key: "funders", who: "Funders", what: "Support access where need is highest, with reports you can use.", cta: "Fund the work", title: "Fund the work.", lead: "Tell us what you fund and where. We will reply with how our work can support your goals.", prompt: "Your focus areas, regions and timing" },
   { key: "media", who: "Media and research", what: "Interviews, data questions and research requests.", cta: "Ask a question", title: "Ask a question.", lead: "Interviews, data questions, citations and research collaboration.", prompt: "Your outlet or institution, your question and your deadline" },
 ];
 

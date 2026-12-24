@@ -1,5 +1,3 @@
-const SUPPORT = "https://www.sozorockfoundation.org/support";
-
 const hubs = [
   ["By appointment", "Library Health Equity Hub", "A private room, a device and secure Wi‑Fi in a public library.", "Residents reserve a time when space is available, then join a visit on their own provider’s platform. Libraries make the space available; they do not take part in care."],
   ["At scheduled events", "Community Health Equity Hub", "The same private setup, brought to community spaces.", "Held in community spaces based on availability and reservation, with health education in plain language."],
@@ -34,8 +32,8 @@ export function WorkPage() {
     <section className="hx-work hx-wrap" id="primary-care-access" aria-labelledby="hx-pcap-title">
       <p className="hx-label">When cost stands in the way</p>
       <h2 id="hx-pcap-title">Primary Care Access Program</h2>
-      <p className="hx-answer">From January 2027, a sponsored year of direct primary care for up to 25 New Yorkers with financial need and a chronic condition.</p>
-      <p className="hx-links"><a className="hx-pill" href="/primary-care-access">See the program</a><a className="hx-text" href="/interest">Join the interest list</a><a className="hx-text" href={SUPPORT}>Sponsor a participant</a></p>
+      <p className="hx-answer">A year of primary care from a licensed provider, for New Yorkers living with a chronic condition and financial need.</p>
+      <p className="hx-links"><a className="hx-pill" href="/primary-care-access">See the program</a><a className="hx-text" href="/interest">Join the interest list</a></p>
     </section>
 
     <section className="hx-work hx-wrap hx-ice" id="health-access-day" aria-labelledby="hx-had-title">

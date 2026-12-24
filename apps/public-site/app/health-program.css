@@ -84,31 +84,13 @@
 .health-system .hc-eligibility strong{font-size:36px;font-weight:700;color:var(--cobalt);line-height:1.15;display:block}
 .health-system .hc-eligibility p{font-size:15px;margin-top:8px}
 .health-system .hc-year{margin-top:88px}
-.health-system .hc-year ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:28px 0 0;padding:0}
+.health-system .hc-year ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:28px 0 0;padding:0}
 .health-system .hc-year li{position:relative;padding:24px 20px 20px 0;border-top:2px solid var(--rule);font-size:16px;line-height:1.45}
 .health-system .hc-year li::before{content:"";position:absolute;width:14px;height:14px;border-radius:50%;top:-8px;left:0;background:#6C7F98}
-.health-system .hc-year li:nth-child(-n+2){border-color:var(--cobalt)}
-.health-system .hc-year li:nth-child(-n+2)::before{background:var(--cobalt)}
-.health-system .hc-year li.hc-start{border-color:var(--orange)}
-.health-system .hc-year li.hc-start::before{background:var(--orange)}
+.health-system .hc-year li{border-color:var(--cobalt)}
+.health-system .hc-year li::before{background:var(--cobalt)}
 .health-system .hc-year li>strong{font-size:13px;color:var(--cobalt)}
 .health-system .hc-year li p{margin-top:4px;font-weight:500}
-.health-system .hc-film{padding:0 0 96px}
-.health-system .hc-film h2{font-size:30px;margin-bottom:28px}
-.health-system .hc-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--navy)}
-.health-system .hc-sponsor{background:var(--cobalt);color:white;padding:96px 0}
-.health-system .hc-sponsor h2{font-size:22px;line-height:1.4;font-weight:500;letter-spacing:0}
-.health-system .hc-sponsor h2>span{display:block;font-size:80px;font-weight:700;letter-spacing:-.04em;line-height:1;margin-bottom:14px}
-.health-system .hc-sponsor .hc-split>div>p{font-size:16px;line-height:1.55;color:#DCEAFF;margin-top:24px}
-.health-system .hc-sponsor .hc-btn{margin-top:32px;background:white;color:var(--navy)}
-.health-system .hc-tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.health-system .hc-tiers article{background:white;color:var(--navy);border-radius:4px;padding:24px 22px;min-width:0}
-.health-system .hc-tiers h3{font-size:14px;color:var(--muted)}
-.health-system .hc-tiers article>strong{display:block;font-size:clamp(26px,2.7vw,32px);font-weight:700;letter-spacing:-.02em;margin-top:6px}
-.health-system .hc-participant-dots{display:flex;gap:4px;flex-wrap:wrap;margin-top:16px}
-.health-system .hc-participant-dots span{width:12px;height:12px;border-radius:50%;background:var(--orange)}
-.health-system .hc-tiers article>p{font-size:14px;line-height:1.45;margin-top:10px}
-.health-system .hc-tiers .hc-tier-note{grid-column:1/-1;margin-top:4px;font-size:13px;color:#DCEAFF}
 .health-system .hc-hubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
 .health-system .hc-hubs article{border-top:1px solid var(--navy);padding-top:20px}
 .health-system .hc-hubs article>span{display:inline-block;font-size:12px;font-weight:600;color:var(--cobalt);border:1px solid var(--cobalt);border-radius:999px;padding:3px 10px}
@@ -123,10 +105,6 @@
 .health-system .hc-closing .hc-actions{margin-top:0}
 .health-system .hc-source-footer{padding-top:24px;padding-bottom:24px}
 .health-system .hc-source-footer .hc-note{margin:0}
-.health-system .hc-overview-feature .hc-hero{align-items:center}
-.health-system .hc-overview-feature .hc-film{padding:56px 0 0}
-.health-system .hc-overview-feature .hc-film .hc-wrap{padding:0}
-.health-system .hc-overview-feature .hc-film h2{font-size:24px}
 .health-system .hc-program-nav{max-width:1200px;width:100%;margin:auto;padding:0 48px;min-height:76px;display:flex;justify-content:space-between;align-items:center;gap:24px}
 .health-system .hc-program-nav>a{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:#071D3B;white-space:nowrap}
 .health-system .hc-program-nav>a strong{font-size:22px;letter-spacing:-.02em}
@@ -140,16 +118,16 @@
  .health-system .hc-hero,.health-system .hc-split,.health-system .hc-map-grid{grid-template-columns:minmax(0,1fr);gap:36px}
  .health-system .hc-kpis{grid-template-columns:minmax(0,1fr)}.health-system .hc-kpi{border-right:0;margin-right:0;border-bottom:1px solid var(--rule);padding:22px 0}.health-system .hc-kpi>strong{font-size:44px}
  .health-system .hc-eligibility>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.health-system .hc-eligibility{padding:28px;margin-top:64px}.health-system .hc-eligibility strong{font-size:30px}
- .health-system .hc-tiers{gap:12px}.health-system .hc-tiers article{padding:22px 16px}.health-system .hc-tiers article>strong{font-size:28px}
+
  .health-system .hc-hubs{grid-template-columns:minmax(0,1fr)}.health-system .hc-year{margin-top:64px}.health-system .hc-year ol{grid-template-columns:minmax(0,1fr)}
  .health-system .hc-year li{border-top:0;border-left:2px solid var(--rule);padding:0 0 28px 24px}.health-system .hc-year li::before{left:-8px;top:3px}
- .health-system .hc-year li:last-child{border-color:transparent}.health-system .hc-film{padding-bottom:64px}
- .health-system .hc-sponsor h2>span{font-size:64px}.health-system .hc-sponsor h2{font-size:22px}
+ .health-system .hc-year li:last-child{border-color:transparent}
+
  .health-system .hc-program-nav{padding:16px 20px;gap:12px;flex-wrap:wrap}.health-system .hc-program-nav nav{gap:12px}.health-system .hc-program-nav nav>a:not(:last-child){display:none}.health-system .hc-program-nav nav>a:last-child{font-size:14px;padding:10px 16px}
 }
 @media(max-width:390px){
  .health-system .hc-hero-chart{padding:28px 24px}.health-system .hc-ranked-row{grid-template-columns:100px minmax(0,1fr) 48px;gap:8px;font-size:13px}.health-system .hc-ranked-axis{margin-left:108px;margin-right:56px}
- .health-system .hc-tiers article>strong{font-size:25px}.health-system .hc-eligibility{padding:24px 20px}.health-system .hc-eligibility strong{font-size:26px}
+.health-system .hc-eligibility{padding:24px 20px}.health-system .hc-eligibility strong{font-size:26px}
  .health-system .hc-supports{gap:24px}.health-system .hc-legend small{font-size:10px}.health-system .hc-actions{gap:12px}.health-system .hc-btn{padding:12px 20px}
 }
 .public-county-explorer{padding-top:clamp(3rem,7vw,6rem);padding-bottom:5rem}.public-county-explorer>header{max-width:52rem}.public-county-explorer h1{font-size:clamp(2.6rem,5vw,4.6rem);line-height:1.08;letter-spacing:-.04em}.public-county-explorer>header p{max-width:42rem}.public-county-selectors{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin:2.5rem 0}.public-county-choice{padding:0;border:0;min-width:0;display:grid;gap:.5rem}.public-county-choice legend{font-weight:700;margin-bottom:1rem}.public-county-choice select{background:transparent;border:0;border-bottom:1px solid #777;border-radius:0;width:100%;max-width:100%;padding:.6rem 0;margin-bottom:1rem;color:inherit;font:inherit}.public-county-groups,.public-county-actions,.public-county-candidates{display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center;margin:1.8rem 0}.public-county-explorer button{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;border-bottom:1px solid currentColor;padding:.5rem 0}.public-county-groups button{border-bottom:3px solid transparent}.public-county-groups button[aria-pressed=true]{border-color:#b77846;font-weight:700}.public-county-explorer :focus-visible{outline:3px solid #b77846;outline-offset:5px}.public-county-table-scroll{max-width:100%;overflow-x:auto}.public-county-table{width:100%;border-collapse:collapse;text-align:left;min-width:30rem}.public-county-table caption{text-align:left;font-size:1.35rem;font-weight:700;padding:1.2rem 0}.public-county-table th,.public-county-table td{padding:1.2rem .8rem 1.2rem 0;border-bottom:1px solid #cfc9c1;vertical-align:top}.public-county-table th:first-child{width:42%}.public-county-table small,.public-county-estimate small{display:block;font-weight:400;font-size:.8rem;line-height:1.5;margin-top:.4rem}.public-county-estimate strong{font-size:1.2rem}.public-county-track{height:.4rem;background:#dedbd4;width:100%;margin:.5rem 0}.public-county-track span{display:block;height:100%;background:#2d4b42}.public-county-methods{max-width:55rem;margin-top:3rem}.public-county-notice{padding:1rem 0;border-block:1px solid #cfc9c1}@media(max-width:600px){.public-county-selectors{grid-template-columns:1fr;gap:1.5rem}.public-county-explorer{padding-top:2.5rem}.public-county-groups{gap:1rem}.public-county-groups button{font-size:.9rem}.public-county-table th,.public-county-table td{font-size:.9rem}}

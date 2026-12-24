@@ -4,7 +4,7 @@ SozoRock Health is part of The SozoRock Foundation, Inc. It works to remove the 
 
 ## Primary Care Access Program
 
-Starting January 2027, the program gives up to 25 New Yorkers 12 months of support: a sponsored direct primary care membership with Dr. Michael Purcell and Purcell Integrative Osteopathic Care, ongoing telehealth, transportation help and health access education. Clinical care remains with the licensed provider. Membership is not health insurance.
+The program gives New Yorkers living with a chronic condition and financial need 12 months of primary care from a licensed provider in New York State, with ongoing telehealth, transportation help and health access education. Clinical care remains with the licensed provider. The program is not health insurance.
 
 ## Health Equity Initiative
 

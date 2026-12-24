@@ -7,7 +7,7 @@ const title = "Acceso a la salud para cada código postal";
 export const metadata = {
   ...healthMetadata(
     title,
-    "La atención médica es muy escasa, está muy lejos y es muy difícil de obtener. SozoRock Health ayuda a cambiar las tres cosas con Health Equity Hubs, Health Access Day, atención primaria patrocinada y datos de condados gratuitos. Toda la atención la brindan proveedores con licencia.",
+    "La atención médica es muy escasa, está muy lejos y es muy difícil de obtener. SozoRock Health ayuda a cambiar las tres cosas con Health Equity Hubs, Health Access Day, atención primaria y datos de condados gratuitos. Toda la atención la brindan proveedores con licencia.",
     "/es",
     { spanish: true },
   ),
