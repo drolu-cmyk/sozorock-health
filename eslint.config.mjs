@@ -15,4 +15,9 @@ export default [
       "@next/next/no-html-link-for-pages": "off",
     },
   },
+  {
+    // These pictures are already WebP, sized for phones and desktops with srcSet, and served from /site.
+    files: ["apps/public-site/app/_site/**"],
+    rules: { "@next/next/no-img-element": "off" },
+  },
 ];

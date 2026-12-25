@@ -8,21 +8,17 @@ const intelligence = readFileSync(new URL("../app/lib/publication-intelligence.t
 const clientContext = readFileSync(new URL("../app/lib/publication-client-context.ts", import.meta.url), "utf8");
 const access = readFileSync(new URL("../app/lib/publication-access.ts", import.meta.url), "utf8");
 const reporting = readFileSync(new URL("../app/lib/publication-reporting.ts", import.meta.url), "utf8");
-const form = readFileSync(new URL("../app/components/PublicationAccessForm.tsx", import.meta.url), "utf8");
 const eventRoute = readFileSync(new URL("../app/api/publications/events/route.ts", import.meta.url), "utf8");
 const intelligenceRoute = readFileSync(new URL("../app/api/publications/intelligence/[slug]/route.ts", import.meta.url), "utf8");
 const infrastructure = readFileSync(new URL("../../../infrastructure/cloudformation/publication-access.yml", import.meta.url), "utf8");
 const deployWorkflow = readFileSync(new URL("../../../.github/workflows/deploy.yml", import.meta.url), "utf8");
-const privacy = readFileSync(new URL("../app/privacy/page.tsx", import.meta.url), "utf8");
+const privacy = readFileSync(new URL("../app/_site/content/privacy.tsx", import.meta.url), "utf8");
 
-test("publication form uses global country selection and country-aware subdivisions", () => {
+test("publication access validates global country selection and country-aware subdivisions", () => {
   assert.match(locations, /PUBLICATION_COUNTRIES/);
   for (const country of ["United States", "Canada", "Nigeria", "Australia", "United Kingdom", "South Africa", "India", "Brazil", "Mexico"]) {
     assert.match(locations, new RegExp(country.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   }
-  assert.match(form, /<select id="publication-country"/);
-  assert.match(form, /getPublicationSubdivisions\(country\)/);
-  assert.match(form, /publicationSubdivisionLabel\(country\)/);
   assert.match(validation, /getPublicationCountry\(input\.country\)/);
   assert.match(validation, /isValidPublicationSubdivision/);
 });

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { NEW_YORK_COUNTIES, validateProgramInterest, programInterestExpiry } from "../app/lib/program-interest.ts";
+import { LANGUAGES, NEW_YORK_COUNTIES, validateProgramInterest, programInterestExpiry } from "../app/lib/program-interest.ts";
 
 const valid = {
   inquiryType: "program-interest", firstName: "Alex", lastName: "Example",
@@ -36,13 +36,20 @@ test("rejects missing or malformed contacts and mismatched preferences", () => {
 });
 
 test("requires names and explicit confirmations; bounds referral text", () => {
-  for (const key of ["firstName", "lastName", "newYorkResident", "ageConfirmed", "consent"]) {
+  for (const key of ["firstName", "newYorkResident", "ageConfirmed", "consent"]) {
     assert.equal(validateProgramInterest({ ...valid, [key]: "" }).ok, false);
   }
   assert.equal(validateProgramInterest({ ...valid, heardAbout: "a".repeat(200) }).ok, true);
   assert.equal(validateProgramInterest({ ...valid, heardAbout: "a".repeat(201) }).ok, false);
   assert.equal(validateProgramInterest({ ...valid, firstName: "a".repeat(81) }).ok, false);
   assert.equal(validateProgramInterest({ ...valid, firstName: "Alex\nExample" }).ok, false);
+});
+
+test("accepts a person with one name, and a language from the list", () => {
+  const single = validateProgramInterest({ ...valid, lastName: "" });
+  assert.equal(single.ok && single.value.lastName, "");
+  for (const language of LANGUAGES) assert.equal(validateProgramInterest({ ...valid, language }).ok, true);
+  assert.equal(validateProgramInterest({ ...valid, language: "Not a listed answer" }).ok, false);
 });
 
 test("rejects health and other unsupported fields instead of storing them", () => {

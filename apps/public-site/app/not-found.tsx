@@ -1,32 +1,22 @@
-import { HealthShell } from "./components/HealthShell";
-import { healthMetadata } from "./lib/health-metadata";
-export const metadata = {
-  ...healthMetadata(
-    "Page not found",
-    "This page is not available. Return to SozoRock Health or explore our work.",
-    "/",
-    { noindex: true },
-  ),
+import type { Metadata } from "next";
+import { SiteShell } from "./_site/SitePage";
+
+export const metadata: Metadata = {
+  title: { absolute: "Page not found | SozoRock® Health" },
+  description: "This page is not available. Go to the SozoRock® Health homepage or contact us.",
+  robots: { index: false, follow: true },
   alternates: { canonical: null },
 };
+
 export default function NotFound() {
   return (
-    <HealthShell>
-      <main id="health-main" className="hs-error">
-        <p className="hs-eyebrow">Page not found</p>
-        <h1>Let’s find a useful starting point.</h1>
-        <p>
-          The address may have changed, or the page may no longer be available.
-        </p>
-        <div className="hs-actions">
-          <a className="hs-primary" href="/">
-            Return to Health
-          </a>
-          <a className="hs-link" href="/work">
-            Explore our work
-          </a>
-        </div>
-      </main>
-    </HealthShell>
+    <SiteShell className="p-legal">
+      <section className="legal short">
+        <h1>We could not find that page.</h1>
+        <p>It may have moved, or the address may have changed. You can start again from the homepage, or tell us what you were looking for.</p>
+        <p><a className="btn" href="/">Go to the homepage</a></p>
+        <p><a href="/contact">Contact us</a></p>
+      </section>
+    </SiteShell>
   );
 }

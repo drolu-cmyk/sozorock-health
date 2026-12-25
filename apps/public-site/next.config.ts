@@ -1,12 +1,25 @@
 import type { NextConfig } from "next";
 import path from "node:path";
+import { heldPages } from "./app/_site/pages.ts";
 
 const scriptPolicy = process.env.NODE_ENV === "development"
   ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
   : "script-src 'self' 'unsafe-inline'";
 const contentSecurityPolicy = `default-src 'self'; ${scriptPolicy}; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`;
 
+const foundation = "https://www.sozorockfoundation.org";
+const reports = {
+  "rural-equity-blueprint-volume-1": "rebs-v1-2025",
+  "rethinking-rural-governance-volume-1": "rrg-v1-2025",
+  "health-systems-assurance-volume-1": "hsa-v1-2026",
+  "health-systems-assurance": "hsa-v1-2026",
+  "economic-outlook-december-2026": "economic-outlook-december-2026",
+  "economic-outlook-october-2026": "economic-outlook-october-2026",
+};
+
 const nextConfig: NextConfig = {
+  // Send each title and description in the first HTML, for every reader and search engine.
+  htmlLimitedBots: /.*/,
   poweredByHeader: false,
   // Bound build concurrency and Webpack memory without skipping validation.
   experimental: { webpackMemoryOptimizations: true, cpus: 2 },
@@ -27,21 +40,21 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      {
-        source: "/about",
-        destination: "/work",
-        permanent: true,
-      },
-      {
-        source: "/publications/health-systems-assurance",
-        destination: "/publications/health-systems-assurance-volume-1",
-        permanent: true,
-      },
-      {
-        source: "/publications/health-systems-assurance/:path*",
-        destination: "/publications/health-systems-assurance-volume-1/:path*",
-        permanent: true,
-      },
+      // Addresses from the earlier site. A #section in an old link carries over to the new page.
+      { source: "/about", destination: "/", permanent: true },
+      { source: "/work", destination: "/", permanent: true },
+      { source: "/interest", destination: "/primary-care-access#register", permanent: true },
+      // Spanish pages waiting for a fluent reader. Temporary, so the addresses can open again.
+      ...heldPages.map(({ from, to }) => ({ source: from, destination: to, permanent: false })),
+      // Reports are free on the Foundation site, with no sign-up. Links already sent by email still open here.
+      { source: "/publications", destination: `${foundation}/publications`, permanent: true },
+      ...Object.entries(reports).flatMap(([slug, address]) =>
+        [`/publications/${slug}`, `/publications/${slug}/access`].map((source) => ({
+          source,
+          destination: `${foundation}/publication/${address}`,
+          permanent: true,
+        })),
+      ),
       {
         source: "/:path*",
         has: [{ type: "host", value: "www.health.sozorockfoundation.org" }],
@@ -70,6 +83,10 @@ const nextConfig: NextConfig = {
         { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
         { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
       ] },
+      {
+        source: "/site/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
       {
         source: "/publications/verify",
         headers: [{ key: "Referrer-Policy", value: "same-origin" }],

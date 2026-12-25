@@ -63,6 +63,10 @@ export const NEW_YORK_COUNTIES = [
   "Yates"
 ] as const;
 
+export const LANGUAGES: readonly string[] = [
+  "English", "Spanish", "Chinese", "Russian", "Bengali", "Haitian Creole", "Korean", "Another language",
+];
+
 export type ProgramInterestInput = {
   inquiryType: "program-interest";
   firstName: string;
@@ -74,6 +78,7 @@ export type ProgramInterestInput = {
   newYorkResident: true;
   ageConfirmed: true;
   consent: true;
+  language: string;
   heardAbout: string;
 };
 
@@ -83,7 +88,7 @@ export const PROGRAM_INTEREST_SUCCESS = "Thank you. You're on the interest list.
 const allowedFields = new Set([
   "inquiryType", "firstName", "lastName", "email", "phone",
   "preferredContact", "county", "newYorkResident", "ageConfirmed",
-  "consent", "heardAbout", "website",
+  "consent", "language", "heardAbout", "website",
 ]);
 
 export function validateProgramInterest(body: Record<string, unknown>):
@@ -108,10 +113,12 @@ export function validateProgramInterest(body: Record<string, unknown>):
   const phone = text("phone", 40);
   const preferredContact = text("preferredContact", 10);
   const county = text("county", 40);
+  const language = text("language", 40);
   const heardAbout = text("heardAbout", 200);
   if (body.inquiryType !== "program-interest") errors.form = "Choose the program interest form.";
   if (!firstName) errors.firstName = "Enter your first name.";
-  if (!lastName) errors.lastName = "Enter your last name.";
+  // The form asks for one name, and some people use only one. An empty last name is a full answer.
+  if (language && !LANGUAGES.includes(language)) errors.language = "Choose a language from the list.";
   if (!email && !phone) {
     errors.email = "Enter an email address or phone number.";
     errors.phone = "Enter a phone number or email address.";
@@ -143,7 +150,7 @@ export function validateProgramInterest(body: Record<string, unknown>):
     value: {
       inquiryType: "program-interest", firstName, lastName, email, phone,
       preferredContact: preferredContact as ProgramInterestInput["preferredContact"],
-      county, newYorkResident: true, ageConfirmed: true, consent: true, heardAbout,
+      county, newYorkResident: true, ageConfirmed: true, consent: true, language, heardAbout,
     },
   };
 }

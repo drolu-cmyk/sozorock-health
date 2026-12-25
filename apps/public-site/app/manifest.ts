@@ -5,11 +5,11 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "SozoRock Health",
     short_name: "SozoRock Health",
     description:
-      "Primary care access support in New York, Health Equity Initiative information and public county evidence.",
+      "Licensed care, screenings and health education close to home in New York, and health data for every U.S. county.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
-    theme_color: "#0644ad",
+    theme_color: "#071d3b",
     icons: [
       {
         src: "/brand/health-icon-192.png",

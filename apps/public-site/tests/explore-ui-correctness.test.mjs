@@ -1,4 +1,3 @@
-import { healthPageSchema } from "../app/lib/health-metadata.ts";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
@@ -46,28 +45,6 @@ test("a post-ready MapLibre error does not replace healthy geometry", async () =
   assert.match(component, /if \(!cancelled && !mapReady\) setMapError/);
   assert.match(component, /8_000/);
   assert.match(component, /explore-map-nonfatal-error/);
-});
-
-test("Explore owns its X metadata and route-specific structured data", async () => {
-  const [layout, home, explore] = await Promise.all([
-    source("app/layout.tsx"),
-    source("app/page.tsx"),
-    source("app/explore/page.tsx"),
-  ]);
-  assert.doesNotMatch(layout, /"@type": "WebPage"/);
-  assert.match(home, /ApprovedHealthPage/);
-  assert.equal(
-    healthPageSchema("Health", "/")["@graph"][0]["@type"],
-    "WebPage",
-  );
-  assert.equal(
-    healthPageSchema("Health", "/")["@graph"][0]["@id"],
-    "https://health.sozorockfoundation.org/#webpage",
-  );
-  assert.match(explore, /twitter: \{/);
-  assert.match(explore, /healthMetadata\("Health Data for Every County"/);
-  assert.match(explore, /`\$\{healthOrigin\}\/explore#webpage`/);
-  assert.match(explore, /"@type": "WebApplication"/);
 });
 
 test("favicon.ico returns genuine icon bytes directly", async () => {

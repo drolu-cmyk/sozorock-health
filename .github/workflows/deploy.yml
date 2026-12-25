@@ -377,9 +377,10 @@ jobs:
           grep -Eqi '^x-content-type-options:[[:space:]]*nosniff' "$headers"
           grep -Eqi '^x-frame-options:[[:space:]]*DENY' "$headers"
 
-          publication_status=$(curl --proto '=https' --tlsv1.2 --silent --show-error --output /dev/null --write-out '%{http_code}' \
+          # Reports are read on the Foundation site, with no sign-up. The old address must lead there.
+          publication_status=$(curl --proto '=https' --tlsv1.2 --silent --show-error --output /dev/null --write-out '%{http_code} %{redirect_url}' \
             "$origin/publications/$publication_slug")
-          test "$publication_status" = "200"
+          test "$publication_status" = "308 https://www.sozorockfoundation.org/publication/hsa-v1-2026"
 
           hostile_status=$(curl --proto '=https' --tlsv1.2 --silent --show-error --output /dev/null --write-out '%{http_code}' \
             --request POST \
