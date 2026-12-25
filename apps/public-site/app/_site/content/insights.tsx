@@ -21,7 +21,7 @@ export function Insights() {
             <div aria-live="polite">
               <p className="num" id="i-n">9,830</p>
               <h2 id="i-t">people for every primary care doctor in Orleans County.</h2>
-              <p id="i-s">That is more than New York State, at 1,210. No county is higher.</p>
+              <p id="i-s">Higher than New York State as a whole, at 1,210. No other county is higher.</p>
             </div>
             <p id="i-do" className="fix" />
           </div>
@@ -45,7 +45,7 @@ export function Insights() {
           <p><b>35%</b>New York State</p>
         </div>
         <div>
-          <h2>New York has about a third of the doctors its shortage areas need.</h2>
+          <h2>Where doctors are short, New York has about a third of the ones it needs.</h2>
           <p>All five neighboring states do better, and so does the country as a whole. About 5.3 million New Yorkers live in these areas, and ending the shortage would take 1,130 more primary care doctors.</p>
           <ul>
             <li><span className="share " style={{"--d": "91.2%"} as CSSProperties} aria-hidden="true"><i /></span><b>83%</b><span>New Jersey</span></li>
@@ -61,11 +61,11 @@ export function Insights() {
       <section id="insights">
         <h2>Research that starts with a real county.</h2>
         <div className="lead">
-          <a href="https://www.sozorockfoundation.org/publication/rebs-v1-2025" rel="noopener noreferrer"><img src="/site/i/walkers.webp" srcSet="/site/i/walkers-m.webp 720w, /site/i/walkers.webp 1400w" sizes="(max-width:819px) 95vw, 62vw" alt="Three older friends walk side by side along a road" loading="lazy" width="1400" height="788" /><span><small>Rural Equity Blueprint</small><b>One primary care doctor for 9,830 people in Orleans County. Across the state it is 1,210.</b><em>Four linked steps can bring care back within reach.</em></span></a>
+          <a href="https://www.sozorockfoundation.org/publication/rebs-v1-2025" rel="noopener noreferrer"><img src="/site/i/walkers.webp" srcSet="/site/i/walkers-m.webp 720w, /site/i/walkers.webp 1400w" sizes="(max-width:819px) 95vw, 62vw" alt="Three older friends walk side by side along a road" loading="lazy" width="1400" height="788" /><span><small>Rural Equity Blueprint, October 2025</small><b>Why is care nearby still out of reach?</b><em>Because care, training and local reporting rarely work together. This plan for rural New York links them.</em></span></a>
           <div>
-            <a href="https://www.sozorockfoundation.org/publication/rrg-v1-2025" rel="noopener noreferrer"><img src="/site/i/rrg-cover.webp" alt="" loading="lazy" width="640" height="828" /><span><small>Rethinking Rural Governance</small><b>Your county already has the data. Here is how to put it to work.</b></span></a>
+            <a href="https://www.sozorockfoundation.org/publication/rrg-v1-2025" rel="noopener noreferrer"><img src="/site/i/rrg-cover-2.webp" alt="" loading="lazy" width="440" height="569" /><span><small>Rethinking Rural Governance, November 2025</small><b>Your county already has the data. Put it to work.</b></span></a>
             {" "}
-            <a href="https://www.sozorockfoundation.org/publication/hsa-v1-2026" rel="noopener noreferrer"><img src="/site/i/hsa-cover.webp" alt="" loading="lazy" width="640" height="828" /><span><small>Health Systems Assurance</small><b>When should we trust digital health? When someone has tested it and can show the result.</b></span></a>
+            <a href="https://www.sozorockfoundation.org/publication/hsa-v1-2026" rel="noopener noreferrer"><img src="/site/i/hsa-cover-2.webp" alt="" loading="lazy" width="440" height="569" /><span><small>Health Systems Assurance, August 2026</small><b>When should we trust digital health? When someone has tested it and can show the result.</b></span></a>
           </div>
         </div>
       </section>

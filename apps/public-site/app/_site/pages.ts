@@ -3,6 +3,8 @@ export type Want = "visit" | "day" | "care" | "provider" | "host" | "county" | "
 export type SitePageInfo = {
   path: string;
   lang: "en" | "es";
+  /** Short name for the trail search engines show. The title answers when there is none. */
+  name?: string;
   title: string;
   h1: string;
   description: string;
@@ -96,7 +98,8 @@ const list = {
   hubs: {
     path: "/health-equity-hubs",
     lang: "en",
-    title: "Health Equity Hubs",
+    name: "Health Equity Hubs",
+    title: "Health Equity Hubs for telehealth visits",
     h1: "See your provider from a room near you.",
     description: "A Health Equity Hub is a private room near you with a SozoRock secure tablet and secure Wi-Fi, so you can meet a licensed provider without a long drive.",
     className: "p-hubs",
@@ -132,7 +135,8 @@ const list = {
   day: {
     path: "/health-access-day",
     lang: "en",
-    title: "Health Access Day",
+    name: "Health Access Day",
+    title: "Health Access Day: screenings near you",
     h1: "One day can start a lifetime of care.",
     description: "Health Access Day brings screenings, health education and interpretation to a place people know, in each of the ten regions of New York in 2027.",
     className: "p-day",
@@ -161,7 +165,8 @@ const list = {
   care: {
     path: "/primary-care-access",
     lang: "en",
-    title: "Primary care",
+    name: "Primary care",
+    title: "Primary care for chronic illness in New York",
     h1: "A doctor for the whole year.",
     description: "The Primary Care Access Program connects New Yorkers 64 or younger, with a chronic illness and financial need, to primary care, telehealth and help with transportation.",
     alt: "es-care",
@@ -212,7 +217,8 @@ const list = {
   providers: {
     path: "/providers",
     lang: "en",
-    title: "Providers",
+    name: "Providers",
+    title: "Telehealth rooms for New York providers",
     h1: "Your practice can reach the next county.",
     description: "Bring Your Own Platform (BYOP) lets licensed New York providers see patients on their own telehealth platform from a private room, with no cost and no agreement.",
     className: "p-providers",
@@ -262,7 +268,8 @@ const list = {
   libraries: {
     path: "/libraries",
     lang: "en",
-    title: "Libraries and communities",
+    name: "Libraries and communities",
+    title: "Host a telehealth room at your library",
     h1: "Care can start at your library.",
     description: "Libraries, community centers and counties can host a Health Equity Hub. You offer a private room; we bring the SozoRock secure tablet and secure Wi-Fi.",
     className: "p-libraries",
@@ -298,7 +305,8 @@ const list = {
   insights: {
     path: "/insights",
     lang: "en",
-    title: "Insights and county data",
+    name: "Insights",
+    title: "New York county health data and research",
     h1: "What stands between your county and good health?",
     description: "See how each of New York’s 62 counties compares on doctors, aging, chronic illness, rides, internet, language and poverty, with research from The SozoRock Foundation.",
     className: "p-insights",

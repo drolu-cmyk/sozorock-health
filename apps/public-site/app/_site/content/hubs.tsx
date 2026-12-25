@@ -74,7 +74,7 @@ export function Hubs() {
             <div>
               <h3>Home Hub</h3>
               <p>Now in development. It will help you set up a device and a connection, so you can use your provider’s platform from home. It is not a home care service.</p>
-              <a className="btn w" href="#register" data-want="visit" data-note="Home Hub">Register for a Home Hub</a>
+              <a className="btn w" href="#register" data-want="visit" data-note="Home Hub">Register your interest</a>
             </div>
           </article>
         </div>

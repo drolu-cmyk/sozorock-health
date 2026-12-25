@@ -118,7 +118,7 @@ export function Libraries() {
       </section>
       <section className="cty">
         <figure>
-          <img src="/site/i/winter.webp" srcSet="/site/i/winter-m.webp 720w, /site/i/winter.webp 1400w" sizes="(max-width:819px) 95vw, 46vw" alt="A bundled-up couple walk through a snowy park" loading="lazy" width="1400" height="788" />
+          <img src="/site/i/valley.webp" srcSet="/site/i/valley-m.webp 720w, /site/i/valley.webp 1400w" sizes="(max-width:819px) 95vw, 46vw" alt="A road runs through a green valley town" loading="lazy" width="1400" height="788" />
         </figure>
         <div>
           <h2>For counties, care that fits your own health plan.</h2>

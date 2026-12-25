@@ -85,7 +85,7 @@ export default function films() {
     ).observe(v.parentNode);
   };
   const start = () => {
-    if ($("#people")) loop("people", small ? "people-m" : "people");
+    if ($("#people")) loop("people", small ? "people-2-m" : "people-2");
     if ($("#library")) loop("library", "library");
     $$("video[data-film]").forEach((v) => loop(v.id, v.dataset.film));
   };

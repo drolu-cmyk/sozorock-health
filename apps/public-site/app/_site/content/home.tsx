@@ -137,8 +137,8 @@ export function Home() {
             <button type="button" aria-expanded="false"><span>Home Hub</span></button>
             <div>
               <h3>Home Hub</h3>
-              <p>Now in development. It will help you use your provider’s platform from home, if travel is hard. It is not a home care service. Register your interest.</p>
-              <a className="btn" href="#register" data-want="visit" data-note="Home Hub">Register for a Home Hub</a>
+              <p>Now in development. It will help you use your provider’s platform from home, if travel is hard. It is not a home care service.</p>
+              <a className="btn" href="#register" data-want="visit" data-note="Home Hub">Register your interest</a>
             </div>
           </article>
         </div>
@@ -354,11 +354,11 @@ export function Home() {
         <p className="src">State goals, not our results: <a href="https://healthweb-back.health.ny.gov/prevention/prevention_agenda/2025-2030/docs/prevention_agenda_plan.pdf" rel="noopener noreferrer">New York State Prevention Agenda, 2025 to 2030</a>.</p>
         <h3 className="res">Research that starts with a real county.</h3>
         <div className="lead">
-          <a href="https://www.sozorockfoundation.org/publication/rebs-v1-2025" rel="noopener noreferrer"><img src="/site/i/walkers.webp" srcSet="/site/i/walkers-m.webp 720w, /site/i/walkers.webp 1400w" sizes="(max-width:819px) 95vw, 62vw" alt="Three older friends walk side by side along a road" loading="lazy" width="1400" height="788" /><span><small>Rural Equity Blueprint</small><b>One primary care doctor for 9,830 people in Orleans County. Across the state it is 1,210.</b><em>Four linked steps can bring care back within reach.</em></span></a>
+          <a href="https://www.sozorockfoundation.org/publication/rebs-v1-2025" rel="noopener noreferrer"><img src="/site/i/walkers.webp" srcSet="/site/i/walkers-m.webp 720w, /site/i/walkers.webp 1400w" sizes="(max-width:819px) 95vw, 62vw" alt="Three older friends walk side by side along a road" loading="lazy" width="1400" height="788" /><span><small>Rural Equity Blueprint, October 2025</small><b>Why is care nearby still out of reach?</b><em>Because care, training and local reporting rarely work together. This plan for rural New York links them.</em></span></a>
           <div>
-            <a href="https://www.sozorockfoundation.org/publication/rrg-v1-2025" rel="noopener noreferrer"><img src="/site/i/rrg-cover.webp" alt="" loading="lazy" width="640" height="828" /><span><small>Rethinking Rural Governance</small><b>Your county already has the data. Here is how to put it to work.</b></span></a>
+            <a href="https://www.sozorockfoundation.org/publication/rrg-v1-2025" rel="noopener noreferrer"><img src="/site/i/rrg-cover-2.webp" alt="" loading="lazy" width="440" height="569" /><span><small>Rethinking Rural Governance, November 2025</small><b>Your county already has the data. Put it to work.</b></span></a>
             {" "}
-            <a href="https://www.sozorockfoundation.org/publication/hsa-v1-2026" rel="noopener noreferrer"><img src="/site/i/hsa-cover.webp" alt="" loading="lazy" width="640" height="828" /><span><small>Health Systems Assurance</small><b>When should we trust digital health? When someone has tested it and can show the result.</b></span></a>
+            <a href="https://www.sozorockfoundation.org/publication/hsa-v1-2026" rel="noopener noreferrer"><img src="/site/i/hsa-cover-2.webp" alt="" loading="lazy" width="440" height="569" /><span><small>Health Systems Assurance, August 2026</small><b>When should we trust digital health? When someone has tested it and can show the result.</b></span></a>
           </div>
         </div>
       </section>

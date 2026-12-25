@@ -15,6 +15,7 @@ export function SiteShell({ page, spanish = false, lang, className, children }: 
   return (
     <div className={className || undefined} lang={lang && "en"}>
       <link rel="preload" href="/site/f/display.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      <link rel="preload" href="/site/f/text.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       <a className="skip" href="#main">{spanish ? "Ir al contenido" : "Skip to main content"}</a>
       <Header page={page} spanish={spanish} />
       <main id="main" tabIndex={-1} lang={lang}>{children}</main>

@@ -82,7 +82,7 @@ export default function maps() {
       "Insurance",
       (v) => one(v) + "%",
       "of people have no health insurance",
-      "A screening day is a first step to care close to home.",
+      "Health Access Day offers a first check and a clear next step.",
       "/health-access-day",
       "See Health Access Day",
     ],
@@ -95,7 +95,7 @@ export default function maps() {
         C = D.c,
         day = !!$("#turn");
       svg.setAttribute("viewBox", Array.isArray(D.box) ? D.box.join(" ") : D.box);
-      let at = C.findIndex((r) => r[1] === (day ? "Albany" : "Orleans")),
+      let at = C.findIndex((r) => r[1] === (day ? "Greene" : "Orleans")),
         m = 0;
       const P = C.map((r, i) => {
         const p = document.createElementNS(NS, "path");
@@ -154,7 +154,7 @@ export default function maps() {
           A = M[1](v),
           B = M[1](s);
         $("#i-s").textContent =
-          `${A === B ? "That is about the same as" : v > s ? "That is more than" : "That is less than"} New York State, at ${B}. ${rank === 1 ? "No county is higher." : rank === 2 ? "Only one county is higher." : `${rank - 1} of the 62 counties are higher.`}`;
+          `${A === B ? "About the same as" : v > s ? "Higher than" : "Lower than"} New York State as a whole, at ${B}. ${rank === 1 ? "No other county is higher." : rank === 2 ? "Only one county is higher." : `${rank - 1} of the 62 counties are higher.`}`;
         $("#i-do").textContent = M[3] + " ";
         const a = document.createElement("a");
         a.href = M[4];

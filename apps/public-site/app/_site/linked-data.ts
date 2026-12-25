@@ -26,7 +26,7 @@ export function linkedData(name: SitePageName) {
       { "@type": "WebPage", "@id": `${url}#webpage`, url, name: `${page.title} | SozoRock® Health`, description: page.description, isPartOf: { "@id": `${origin}/#website` }, primaryImageOfPage: `${origin}/social/share.jpg`, inLanguage: language },
       ...(page === home
         ? []
-        : [{ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "SozoRock® Health", item: origin + home.path }, { "@type": "ListItem", position: 2, name: page.title, item: url }] }]),
+        : [{ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "SozoRock® Health", item: origin + home.path }, { "@type": "ListItem", position: 2, name: page.name ?? page.title, item: url }] }]),
       ...(page.graph ?? []),
       ...(page.faq
         ? [{ "@type": "FAQPage", mainEntity: page.faq.items.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") } })) }]
