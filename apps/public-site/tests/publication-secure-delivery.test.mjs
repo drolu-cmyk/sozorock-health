@@ -109,8 +109,6 @@ test("validated publication requests stay pending until required email verificat
   assert.doesNotMatch(requestSource, /sessionToken/);
   assert.doesNotMatch(requestSource, /accessGrantedAt/);
 
-  assert.match(accessRouteSource, /verificationSent: true/);
-  assert.match(accessRouteSource, /After verification, you can download the publication securely/);
   assert.doesNotMatch(accessRouteSource, /accessGranted: true/);
   assert.doesNotMatch(accessRouteSource, /downloadUrl:/);
   assert.doesNotMatch(accessRouteSource, /accessCookieName/);
@@ -189,27 +187,17 @@ test("production deployment proves form submission cannot authorize a download",
   assert.match(deployWorkflow, /aws amplify update-branch/);
   assert.match(deployWorkflow, /PUBLICATION_HASH_SALT_SECRET_ARN/);
   assert.match(deployWorkflow, /infrastructure\/amplify\/public-site\.yml/);
-  assert.match(deployWorkflow, /success@simulator\.amazonses\.com/);
-  assert.match(deployWorkflow, /\.verificationSent == true/);
-  assert.match(deployWorkflow, /has\("accessGranted"\) \| not/);
-  assert.match(deployWorkflow, /has\("downloadUrl"\) \| not/);
-  assert.match(deployWorkflow, /must not issue a publication access cookie before email verification/);
+  assert.match(deployWorkflow, /test "\$access_status" = "410"/);
+  assert.match(deployWorkflow, /must not issue a publication access cookie/);
   assert.match(deployWorkflow, /preverification_download_status/);
   assert.match(deployWorkflow, /test "\$preverification_download_status" = "303"/);
   assert.doesNotMatch(deployWorkflow, /Authorized publication download: 307/);
 });
 
-test("SES production readiness gates publication release because verification is required", () => {
-  assert.match(deployWorkflow, /aws sesv2 get-account/);
-  assert.match(deployWorkflow, /ProductionAccessEnabled/);
-  assert.match(deployWorkflow, /aws sesv2 put-account-details/);
-  assert.match(deployWorkflow, /--mail-type TRANSACTIONAL/);
-  assert.match(deployWorkflow, /--production-access-enabled/);
-  assert.match(deployWorkflow, /Email verification is the authorization gate/);
-  assert.match(deployWorkflow, /Amazon SES production access remains unavailable/);
-  assert.match(deployWorkflow, /Amazon SES sending is disabled/);
-  assert.match(deployWorkflow, /ses_delivery_ready=true/);
-  assert.doesNotMatch(deployWorkflow, /Secure publication access remains available without email verification/);
+test("a release checks the mail sign-in only while a sign-up sends mail", () => {
+  const signUpSendsMail = /createAccessRequest/.test(accessRouteSource);
+  assert.equal(/verify-google-publication-mail\.mjs/.test(deployWorkflow), signUpSendsMail);
+  assert.equal(/aws sesv2 get-account/.test(deployWorkflow), signUpSendsMail);
   const statement = deploymentPolicy.Statement.find(
     ({ Sid }) => Sid === "RequestSesProductionAccess",
   );

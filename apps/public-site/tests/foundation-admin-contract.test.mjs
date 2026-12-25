@@ -92,6 +92,7 @@ test("production workflow proves admin, MFA, intake and trust recovery boundarie
   assert.match(workflow, /api\/admin\/contacts/);
   assert.match(workflow, /api\/publications\/access\/health-systems-assurance-volume-1/);
   assert.ok(workflow.includes("success@simulator.amazonses.com"));
+  assert.match(workflow, /test "\$publication_status" = '410'/);
   assert.match(workflow, /test "\$contact_admin_status" = '403'/);
   assert.match(workflow, /reconcile-foundation-recovery-trust\.sh bridge/);
   assert.match(workflow, /reconcile-foundation-recovery-trust\.sh repair/);
