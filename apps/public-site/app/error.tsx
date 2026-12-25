@@ -1,28 +1,14 @@
 "use client";
-import { HealthShell } from "./components/HealthShell";
-export default function HealthError({
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+import { SiteShell } from "./_site/SitePage";
+
+export default function PageError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <HealthShell>
-      <main id="health-main" className="hs-error">
-        <p className="hs-eyebrow">Page unavailable</p>
-        <h1>We couldn’t load this page.</h1>
-        <p>
-          Please try again. If the problem continues, contact the Foundation.
-        </p>
-        <div className="hs-actions">
-          <button className="hs-primary" onClick={reset}>
-            Try again
-          </button>
-          <a className="hs-link" href="/">
-            Return to Health
-          </a>
-        </div>
-      </main>
-    </HealthShell>
+    <SiteShell className="p-legal">
+      <section className="legal short">
+        <h1>This page did not load.</h1>
+        <p>Please try again. If it still does not load, write to <a href="mailto:contact@sozorockfoundation.org">contact@sozorockfoundation.org</a>.</p>
+        <p><button className="btn" type="button" onClick={reset}>Try again</button></p>
+      </section>
+    </SiteShell>
   );
 }

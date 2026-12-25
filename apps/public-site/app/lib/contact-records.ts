@@ -13,7 +13,7 @@ export function projectContactRecords(items: Array<Record<string, unknown>>, typ
     name: [text(item.firstName), text(item.lastName)].filter(Boolean).join(" "),
     email: text(item.email), phone: text(item.phone),
     inquiryType: "program-interest", role: "", stateOrCounty: text(item.county),
-    message: text(item.heardAbout), preferredContact: text(item.preferredContact),
+    message: [text(item.language) && `Preferred language: ${text(item.language)}`, text(item.heardAbout)].filter(Boolean).join("\n"), preferredContact: text(item.preferredContact),
     consentedAt: text(item.consentedAt),
     expiresAt: new Date(Number(item.expiresAt) * 1000).toISOString(),
     notificationStatus: text(item.notificationStatus) || "unknown",

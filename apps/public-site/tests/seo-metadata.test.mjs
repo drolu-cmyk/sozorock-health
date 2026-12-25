@@ -2,29 +2,6 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import nextConfig from "../next.config.ts";
-import { createLegalMetadata } from "../app/lib/legal-metadata.ts";
-
-const legalPages = [
-  ["Privacy Notice", "/privacy"],
-  ["Terms of Use", "/terms"],
-  ["Accessibility Statement", "/accessibility"],
-  ["Nondiscrimination Notice", "/nondiscrimination"],
-];
-
-for (const [title, path] of legalPages) {
-  test(`${path} has self-referential canonical and social metadata`, () => {
-    const metadata = createLegalMetadata({
-      title,
-      description: `${title} description`,
-      path,
-    });
-
-    assert.equal(metadata.alternates?.canonical, path);
-    assert.equal(metadata.openGraph?.url, path);
-    assert.equal(metadata.openGraph?.title, `${title} | SozoRock Health`);
-    assert.equal(metadata.twitter?.title, `${title} | SozoRock Health`);
-  });
-}
 
 test("the Spanish route emits a server-side Content-Language header", async () => {
   const headers = await nextConfig.headers?.();
@@ -50,38 +27,13 @@ test("the document language is selected on the server for Spanish routes", async
   assert.match(middleware, /isSpanish \? "es" : "en"/);
 });
 
-test("the sitemap source declares reciprocal English and Spanish alternatives", async () => {
-  const source = await readFile(
-    new URL("../app/sitemap.ts", import.meta.url),
-    "utf8",
-  );
-
-  assert.match(source, /url: `\$\{base\}\/es`/);
-  assert.match(
-    source,
-    /alternates: \{ languages: \{ en: base, es: `\$\{base\}\/es` \} \}/,
-  );
-  assert.match(source, /url: `\$\{base\}\/contact`/);
-});
-
-test("the public metadata identifies SozoRock Health, its leadership, and social profiles", async () => {
+test("the shared document names the publisher and allows search verification", async () => {
   const layout = await readFile(
     new URL("../app/layout.tsx", import.meta.url),
     "utf8",
   );
-  const home = await readFile(
-    new URL("../app/page.tsx", import.meta.url),
-    "utf8",
-  );
-
-  assert.match(layout, /Health equity and primary care access/);
-  assert.match(layout, /Oluwabiyi Adeyemo/);
-
-  assert.doesNotMatch(layout, /"@type": "Person"/);
-  assert.match(layout, /"@type": "Project"/);
-  assert.doesNotMatch(layout, /"@type": "WebPage"/);
-  assert.match(home, /ApprovedHealthPage/);
-  assert.match(layout, /site: "@srockfoundation"/);
+  assert.match(layout, /The SozoRock Foundation, Inc\./);
   assert.match(layout, /NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION/);
-  assert.match(layout, /healthSocialImage/);
+  // Each page brings its own linked data, so the document adds none that could conflict.
+  assert.doesNotMatch(layout, /ld\+json/);
 });

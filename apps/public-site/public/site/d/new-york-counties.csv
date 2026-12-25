@@ -1,0 +1,64 @@
+fips,county,region,people_per_primary_care_doctor,percent_65_or_older,percent_adults_high_blood_pressure,percent_adults_diabetes,percent_adults_no_reliable_transportation,percent_homes_no_internet,percent_limited_english,percent_poverty,percent_uninsured
+36,New York State,,1210,17.9,32.6,11.5,8.6,6.8,13.6,14.0,5.1
+36001,Albany,Capital Region,1070,18.2,31.7,9.2,7.2,6.2,4.8,13.0,3.2
+36003,Allegany,Western New York,3590,20.1,35.5,11.1,8.1,10.3,2.0,16.2,5.2
+36005,Bronx,New York City,1530,14.5,36.5,16.1,16.1,9.6,25.7,27.8,7.1
+36007,Broome,Southern Tier,1200,20.3,35.0,10.9,8.5,7.7,2.9,18.5,3.4
+36009,Cattaraugus,Western New York,2180,20.8,38.1,12.1,8.7,13.5,1.8,19.1,6.1
+36011,Cayuga,Central New York,3120,21.3,36.8,11.8,8.0,7.9,1.7,13.5,4.5
+36013,Chautauqua,Western New York,1700,21.4,37.3,12.6,8.6,8.2,3.6,17.4,5.3
+36015,Chemung,Southern Tier,1200,20.3,36.8,11.5,8.1,8.2,1.5,16.3,4.1
+36017,Chenango,Southern Tier,3870,22.3,37.1,12.3,7.8,8.4,1.3,11.8,3.4
+36019,Clinton,North Country,1230,19.0,34.1,10.7,7.8,8.1,1.5,13.7,3.1
+36021,Columbia,Capital Region,2550,26.2,37.0,11.8,6.4,8.1,2.9,12.1,3.4
+36023,Cortland,Central New York,2430,17.1,31.1,9.3,7.7,8.8,1.3,12.8,4.5
+36025,Delaware,Southern Tier,2350,26.4,39.6,12.5,7.6,8.9,1.7,14.4,5.0
+36027,Dutchess,Mid-Hudson,1360,19.1,33.4,9.9,6.9,4.3,5.3,8.4,3.9
+36029,Erie,Western New York,1350,19.3,33.0,10.8,7.6,7.0,4.1,13.9,2.9
+36031,Essex,North Country,2050,26.4,37.9,11.8,6.6,6.2,1.4,11.2,5.0
+36033,Franklin,North Country,1930,19.5,36.4,12.2,8.8,11.2,2.2,18.2,5.7
+36035,Fulton,Mohawk Valley,2770,20.8,38.3,12.1,8.1,8.7,1.2,13.1,3.8
+36037,Genesee,Finger Lakes,3200,20.3,35.1,10.7,7.0,7.7,1.6,10.6,3.7
+36039,Greene,Capital Region,3700,24.1,36.6,11.7,7.2,11.2,2.1,9.9,3.7
+36041,Hamilton,North Country,2560,33.8,41.5,13.4,6.3,7.6,0.1,10.6,3.5
+36043,Herkimer,Mohawk Valley,3320,22.3,36.4,11.3,7.3,8.2,1.7,13.4,4.9
+36045,Jefferson,North Country,1940,15.1,30.8,10.0,8.4,6.3,2.8,13.7,5.5
+36047,Kings,New York City,1470,15.5,30.4,12.0,10.9,8.5,22.9,19.1,5.8
+36049,Lewis,North Country,1330,20.5,36.3,11.8,7.5,11.0,1.0,12.3,5.7
+36051,Livingston,Finger Lakes,2370,20.1,33.7,10.1,7.1,8.2,2.1,11.1,3.9
+36053,Madison,Central New York,1320,20.3,33.7,10.3,6.8,7.9,1.3,10.0,3.8
+36055,Monroe,Finger Lakes,920,18.8,33.7,11.2,7.7,5.9,4.8,13.6,3.1
+36057,Montgomery,Mohawk Valley,1840,19.4,35.3,11.5,8.8,12.3,4.3,14.6,7.2
+36059,Nassau,Long Island,720,18.7,31.8,10.1,6.0,3.9,11.7,5.4,3.8
+36061,New York,New York City,730,18.1,27.2,8.9,7.6,5.5,13.2,16.5,4.2
+36063,Niagara,Western New York,2600,20.7,37.0,11.3,7.5,7.8,2.1,13.5,2.9
+36065,Oneida,Mohawk Valley,1370,19.8,36.6,11.5,8.2,8.1,5.3,15.5,3.3
+36067,Onondaga,Central New York,1060,18.7,35.6,10.9,7.7,5.6,4.4,13.8,3.3
+36069,Ontario,Finger Lakes,1230,22.2,34.1,10.5,6.3,5.7,2.1,9.0,3.3
+36071,Orange,Mid-Hudson,1420,14.6,31.9,11.2,8.8,9.1,13.2,12.6,4.7
+36073,Orleans,Finger Lakes,9830,19.9,35.7,11.7,8.3,9.9,2.9,12.7,6.4
+36075,Oswego,Central New York,2570,18.0,35.2,11.2,8.2,6.5,0.8,16.3,4.2
+36077,Otsego,Mohawk Valley,710,21.5,32.1,10.2,7.7,8.9,1.8,12.5,5.2
+36079,Putnam,Mid-Hudson,1820,19.3,30.4,9.7,5.8,4.3,7.0,7.1,3.6
+36081,Queens,New York City,1610,17.8,33.6,14.3,9.8,6.2,28.3,12.9,8.2
+36083,Rensselaer,Capital Region,1950,18.3,32.1,9.9,6.9,4.6,2.8,11.8,3.4
+36085,Richmond,New York City,1220,17.2,34.1,11.9,7.9,6.6,15.0,11.5,4.1
+36087,Rockland,Mid-Hudson,1190,15.7,32.3,11.3,8.3,10.5,20.7,16.2,4.1
+36091,Saratoga,Capital Region,1450,20.0,32.3,9.6,5.5,4.7,1.9,7.1,2.6
+36093,Schenectady,Capital Region,1330,17.9,33.0,10.2,7.8,5.8,3.0,13.3,3.1
+36095,Schoharie,Mohawk Valley,3340,23.9,36.8,11.3,6.9,7.9,1.6,11.7,4.6
+36097,Schuyler,Southern Tier,1600,23.0,37.8,12.4,7.5,10.1,1.4,14.8,3.9
+36099,Seneca,Finger Lakes,3650,21.6,36.4,11.6,8.0,10.4,2.7,13.5,9.0
+36089,St. Lawrence,North Country,1660,18.8,36.5,11.9,8.6,9.8,2.2,16.9,6.0
+36101,Steuben,Southern Tier,1750,20.8,35.7,11.5,7.5,10.3,1.9,13.8,4.8
+36103,Suffolk,Long Island,1380,17.9,31.7,10.0,6.5,5.1,9.7,6.4,4.7
+36105,Sullivan,Mid-Hudson,3980,19.3,35.8,12.1,8.7,8.9,8.4,15.9,5.5
+36107,Tioga,Southern Tier,3670,21.8,36.9,11.3,7.0,7.5,1.2,13.4,2.8
+36109,Tompkins,Southern Tier,1330,16.3,26.1,7.6,6.8,3.7,4.2,16.4,4.4
+36111,Ulster,Mid-Hudson,1640,21.3,37.0,10.9,7.4,5.8,3.3,14.6,6.9
+36113,Warren,Capital Region,840,24.3,35.8,11.2,6.3,7.1,0.8,10.5,3.7
+36115,Washington,Capital Region,2900,21.7,36.2,11.2,7.2,12.3,1.9,10.7,4.9
+36117,Wayne,Finger Lakes,4340,20.8,34.0,11.2,7.1,8.0,2.8,11.4,6.8
+36119,Westchester,Mid-Hudson,750,18.2,29.8,10.5,6.6,4.3,13.0,9.0,5.1
+36121,Wyoming,Finger Lakes,2640,20.4,36.6,11.2,7.8,11.1,1.2,11.1,3.6
+36123,Yates,Finger Lakes,2040,22.6,35.8,11.6,7.8,19.3,5.9,12.7,19.7

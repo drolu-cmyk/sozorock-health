@@ -38,6 +38,7 @@ export type Publication = {
 export const publications: readonly Publication[] = [
   {
     slug: "rural-equity-blueprint-volume-1",
+    canonicalUrl: "https://www.sozorockfoundation.org/publication/rebs-v1-2025",
     plainTitle: "Rural Equity Blueprint",
     takeaway: "Rural access improves fastest when care, training and local reporting work as one system.",
     listFinding: "Fix rural access through how services are organized, not only by adding more of them.",
@@ -73,6 +74,7 @@ export const publications: readonly Publication[] = [
   },
   {
     slug: "rethinking-rural-governance-volume-1",
+    canonicalUrl: "https://www.sozorockfoundation.org/publication/rrg-v1-2025",
     plainTitle: "Rethinking Rural Governance",
     takeaway: "Rural counties already hold the data to plan health. Connecting it is the work.",
     listFinding: "In one rural county, 58% of public health spending depends on state and federal aid.",
@@ -109,6 +111,7 @@ export const publications: readonly Publication[] = [
   },
   {
     slug: "health-systems-assurance-volume-1",
+    canonicalUrl: "https://www.sozorockfoundation.org/publication/hsa-v1-2026",
     plainTitle: "Health Systems Assurance",
     takeaway: "Digital health earns trust when it is tested, not assumed.",
     listFinding: "Only 6 of 19 health-system AI governance frameworks were built on primary studies.",

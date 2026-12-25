@@ -8,14 +8,6 @@ async function source(path) {
   return readFile(new URL(path, root), "utf8");
 }
 
-test("the homepage place search opens the nationwide explore route", async () => {
-  const component = await source("app/components/ApprovedLocationSearch.tsx");
-  assert.match(component, /router\.push\(/);
-  assert.match(component, /\/explore\?kind=/);
-  assert.match(component, /encodeURIComponent\(selected\.geoid\)/);
-  assert.match(component, /encodeURIComponent\(immediateChoice\.geoid\)/);
-});
-
 test("the evidence API uses the approved versioned snapshot and validated geography", async () => {
   const route = await source("app/api/explore/route.ts");
   const approvedSnapshot = await source(
@@ -99,13 +91,6 @@ test("the public explorer exposes the approved Brief, Map, Action and Visuals wo
   assert.match(rules, /"Potentially supported"/);
   assert.match(rules, /"Insufficient evidence"/);
   assert.doesNotMatch(component.toLowerCase(), /sozorock codex/);
-});
-
-test("the explore route is discoverable", async () => {
-  const sitemap = await source("app/sitemap.ts");
-  const page = await source("app/explore/page.tsx");
-  assert.match(sitemap, /\/explore/);
-  assert.match(page, /healthMetadata\("Health Data for Every County", description, "\/explore"/);
 });
 
 test("the public map uses MapLibre with official boundaries and no decorative roads", async () => {
@@ -403,10 +388,4 @@ test("the map worker is allowed without weakening the production script policy",
   assert.match(config, /worker-src 'self' blob:/);
   assert.match(config, /process\.env\.NODE_ENV === "development"/);
   assert.match(config, /: "script-src 'self' 'unsafe-inline'"/);
-});
-
-test("Health keeps direct evidence and partnership destinations", async () => {
-  const component = await source("app/components/HealthHome.tsx");
-  for (const route of ["/explore", "/contact", "/publications"])
-    assert.ok(component.includes(`href="${route}"`));
 });

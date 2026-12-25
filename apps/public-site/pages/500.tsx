@@ -5,7 +5,7 @@ export default function ServerErrorPage() {
   return (
     <>
       <Head>
-        <title>Page unavailable | SozoRock Health</title>
+        <title>Page unavailable | SozoRock® Health</title>
         <meta name="robots" content="noindex,nofollow" />
         <meta name="referrer" content="no-referrer" />
       </Head>
@@ -18,16 +18,16 @@ export default function ServerErrorPage() {
           lineHeight: 1.6,
         }}
       >
-        <p style={{ margin: 0, fontSize: 14, fontWeight: 700, letterSpacing: "0.08em" }}>
-          SOZOROCK HEALTH
+        <p style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>
+          SozoRock® Health
         </p>
         <h1 style={{ margin: "16px 0 12px", fontSize: 42, lineHeight: 1.1 }}>
           This page is temporarily unavailable.
         </h1>
         <p style={{ margin: "0 0 28px", fontSize: 18 }}>
-          Please try again shortly. No action is required on your account.
+          Please try again shortly.
         </p>
-        <Link href="/">Return to SozoRock Health</Link>
+        <Link href="/">Go to the homepage</Link>
       </main>
     </>
   );

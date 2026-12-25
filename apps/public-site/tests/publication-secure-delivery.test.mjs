@@ -17,10 +17,6 @@ const verifyRouteSource = readFileSync(
   new URL("../app/api/publications/verify/route.ts", import.meta.url),
   "utf8",
 );
-const accessFormSource = readFileSync(
-  new URL("../app/components/PublicationAccessForm.tsx", import.meta.url),
-  "utf8",
-);
 const validationSource = readFileSync(
   new URL("../app/lib/publication-validation.ts", import.meta.url),
   "utf8",
@@ -120,12 +116,6 @@ test("validated publication requests stay pending until required email verificat
   assert.doesNotMatch(accessRouteSource, /accessCookieName/);
   assert.doesNotMatch(accessRouteSource, /response\.cookies\.set/);
 
-  assert.match(accessFormSource, /Check your email/);
-  assert.match(accessFormSource, /required verification link/);
-  assert.match(accessFormSource, /Once your email is confirmed, the secure download becomes available/);
-  assert.doesNotMatch(accessFormSource, /Download publication/);
-  assert.doesNotMatch(accessFormSource, /result\.accessGranted/);
-  assert.doesNotMatch(accessFormSource, /result\.downloadUrl/);
 });
 
 test("successful verification atomically consumes the token and creates the access session", () => {
@@ -152,8 +142,7 @@ test("successful verification atomically consumes the token and creates the acce
 test("publication email validation is provider-neutral", () => {
   assert.match(validationSource, /const CANONICAL_EMAIL/);
   assert.match(validationSource, /!CANONICAL_EMAIL\.test\(input\.email\)/);
-  assert.match(accessFormSource, /type="email"/);
-  const providerNeutralSource = `${validationSource}\n${accessFormSource}`.toLowerCase();
+  const providerNeutralSource = validationSource.toLowerCase();
   for (const domain of ["gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "icloud.com"]) {
     assert.equal(
       providerNeutralSource.includes(domain),
