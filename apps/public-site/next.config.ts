@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import path from "node:path";
+import { heldPages } from "./app/_site/pages.ts";
 
 const scriptPolicy = process.env.NODE_ENV === "development"
   ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
@@ -43,6 +44,8 @@ const nextConfig: NextConfig = {
       { source: "/about", destination: "/", permanent: true },
       { source: "/work", destination: "/", permanent: true },
       { source: "/interest", destination: "/primary-care-access#register", permanent: true },
+      // Spanish pages waiting for a fluent reader. Temporary, so the addresses can open again.
+      ...heldPages.map(({ from, to }) => ({ source: from, destination: to, permanent: false })),
       // Reports are free on the Foundation site, with no sign-up. Links already sent by email still open here.
       { source: "/publications", destination: `${foundation}/publications`, permanent: true },
       ...Object.entries(reports).flatMap(([slug, address]) =>

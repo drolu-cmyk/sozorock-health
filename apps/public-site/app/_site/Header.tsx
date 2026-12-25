@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { sitePages, type SitePageName } from "./pages";
+import { otherLanguage, sitePages, spanishSite, type SitePageName } from "./pages";
 
 const FOUNDATION = "https://www.sozorockfoundation.org";
 /** Label, address, the page it stands for, and whether it is a quieter link. */
@@ -9,7 +9,8 @@ type Group = { label: string; items: Item[] };
 const to = (page: SitePageName, label: string, quiet = false): Item => ({ label, href: sitePages[page].path, page, quiet });
 
 function groups(page: SitePageName | undefined, spanish: boolean): Group[] {
-  const other = page && sitePages[page].alt ? sitePages[sitePages[page].alt as SitePageName].path : spanish ? "/" : "/es";
+  const alt = page && otherLanguage(page);
+  const other = alt?.path ?? (spanish ? "/" : "/es");
   if (spanish) {
     const home = page === "es" ? "" : "/es";
     return [
@@ -29,7 +30,7 @@ function groups(page: SitePageName | undefined, spanish: boolean): Group[] {
         to("data", "About the data", true),
         to("contact", "Contact us", true),
         { label: "The SozoRock Foundation", href: FOUNDATION, quiet: true },
-        { label: "Español", href: other, lang: "es" },
+        ...(alt?.lang === "en" ? [{ label: "English", href: other, lang: "en" as const }] : alt || spanishSite ? [{ label: "Español", href: other, lang: "es" as const }] : []),
       ],
     },
   ];

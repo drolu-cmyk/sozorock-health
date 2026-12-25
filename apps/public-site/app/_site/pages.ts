@@ -8,6 +8,8 @@ export type SitePageInfo = {
   description: string;
   /** The same page in the other language. */
   alt?: string;
+  /** True while a fluent reader still has to approve the words. The address leads to the page in the other language. */
+  held?: boolean;
   className: string;
   updated?: string;
   register?: { want: Want; button: string; heading: string; text: string; image: string[] };
@@ -434,6 +436,7 @@ const list = {
     h1: "La buena salud debe estar cerca de casa.",
     description: "SozoRock® Health acerca la atención con licencia, las pruebas de detección y la educación en salud a comunidades rurales y desatendidas del estado de Nueva York.",
     alt: "home",
+    held: true,
     className: "p-hubs",
     register: {
       want: "visit",
@@ -471,6 +474,7 @@ const list = {
     h1: "Un médico para todo el año.",
     description: "El Programa de Acceso a la Atención Primaria conecta a personas de Nueva York de 64 años o menos, con una enfermedad crónica y necesidad económica, con atención primaria.",
     alt: "care",
+    held: true,
     className: "p-care",
     register: {
       want: "care",
@@ -548,6 +552,7 @@ const list = {
     h1: "Aviso de privacidad",
     description: "Qué datos recopila SozoRock® Health, cómo los usa, cuánto tiempo los guarda y cómo pedir que los eliminemos.",
     alt: "privacy",
+    held: true,
     className: "p-legal",
     updated: "Última actualización: 25 de diciembre de 2026",
   },
@@ -585,3 +590,20 @@ const list = {
 
 export type SitePageName = keyof typeof list;
 export const sitePages: Record<SitePageName, SitePageInfo> = list;
+
+const all: Record<string, SitePageInfo> = sitePages;
+
+/** The same page in the other language, when readers can open it. */
+export function otherLanguage(name: SitePageName): SitePageInfo | undefined {
+  const other = all[all[name].alt ?? ""];
+  return other?.held ? undefined : other;
+}
+
+/** Pages a reader can open. */
+export const openPages = (Object.keys(sitePages) as SitePageName[]).filter((name) => !all[name].held);
+
+/** Addresses of held pages, each with the page that answers for it. */
+export const heldPages = Object.values(all).filter((page) => page.held).map((page) => ({ from: page.path, to: all[page.alt!].path }));
+
+/** The Spanish menu, footer and form go live with the Spanish homepage. */
+export const spanishSite = !all.es.held;

@@ -7,17 +7,17 @@ import { Faq } from "./Faq";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { linkedData } from "./linked-data";
-import { sitePages, type SitePageName } from "./pages";
+import { sitePages, spanishSite, type SitePageName } from "./pages";
 import { RegisterForm } from "./RegisterForm";
 
 /** What every page shares. A page brings only its own sections. */
-export function SiteShell({ page, spanish = false, className, children }: { page?: SitePageName; spanish?: boolean; className?: string; children: ReactNode }) {
+export function SiteShell({ page, spanish = false, lang, className, children }: { page?: SitePageName; spanish?: boolean; lang?: "es"; className?: string; children: ReactNode }) {
   return (
-    <div className={className || undefined}>
+    <div className={className || undefined} lang={lang && "en"}>
       <link rel="preload" href="/site/f/display.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       <a className="skip" href="#main">{spanish ? "Ir al contenido" : "Skip to main content"}</a>
       <Header page={page} spanish={spanish} />
-      <main id="main" tabIndex={-1}>{children}</main>
+      <main id="main" tabIndex={-1} lang={lang}>{children}</main>
       <Footer page={page} spanish={spanish} />
       <Behaviors />
     </div>
@@ -26,9 +26,11 @@ export function SiteShell({ page, spanish = false, className, children }: { page
 
 export function SitePage({ page, children }: { page: SitePageName; children: ReactNode }) {
   const info = sitePages[page];
-  const spanish = info.lang === "es";
+  const spanish = info.lang === "es" && spanishSite;
+  // A Spanish notice inside the English menu and footer says which words are in which language.
+  const lang = info.lang === "es" && !spanish ? "es" : undefined;
   return (
-    <SiteShell page={page} spanish={spanish} className={info.className}>
+    <SiteShell page={page} spanish={spanish} lang={lang} className={info.className}>
       {info.updated ? (
         <section className="legal">
           <h1>{info.title}</h1>

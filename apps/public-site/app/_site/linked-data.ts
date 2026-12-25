@@ -1,4 +1,4 @@
-import { sitePages, type SitePageName } from "./pages.ts";
+import { sitePages, spanishSite, type SitePageName } from "./pages.ts";
 
 export const origin = "https://health.sozorockfoundation.org";
 const organization = {
@@ -17,7 +17,7 @@ export function linkedData(name: SitePageName) {
   const page = sitePages[name];
   const url = origin + (page.path === "/" ? "/" : page.path);
   const language = page.lang === "es" ? "es-US" : "en-US";
-  const home = page.lang === "es" ? sitePages.es : sitePages.home;
+  const home = page.lang === "es" && spanishSite ? sitePages.es : sitePages.home;
   return {
     "@context": "https://schema.org",
     "@graph": [

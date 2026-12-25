@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { sitePages, type SitePageName } from "./pages.ts";
+import { otherLanguage, sitePages, type SitePageName } from "./pages.ts";
 
 const image = { url: "/social/share.jpg", width: 1200, height: 630, alt: "Good health should be close to home. SozoRock® Health" };
 
 export function siteMetadata(name: SitePageName): Metadata {
   const page = sitePages[name];
   const title = `${page.title} | SozoRock® Health`;
-  const other = page.alt ? sitePages[page.alt as SitePageName] : undefined;
+  const other = otherLanguage(name);
   const english = page.lang === "en" ? page : other;
   const languages = other && english ? { en: english.path, es: (page.lang === "es" ? page : other).path, "x-default": english.path } : undefined;
   return {

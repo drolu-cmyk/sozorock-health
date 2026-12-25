@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
-import { sitePages, type SitePageName } from "./_site/pages.ts";
+import { openPages, otherLanguage, sitePages } from "./_site/pages.ts";
 
 const base = "https://health.sozorockfoundation.org";
 const address = (path: string) => (path === "/" ? base : base + path);
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return Object.values(sitePages).map((page) => {
-    const other = page.alt ? sitePages[page.alt as SitePageName] : undefined;
+  return openPages.map((name) => {
+    const page = sitePages[name];
+    const other = otherLanguage(name);
     const [en, es] = page.lang === "en" ? [page, other] : [other, page];
     const home = page.path === "/" || page.path === "/es";
     return {

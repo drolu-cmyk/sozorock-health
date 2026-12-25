@@ -5,19 +5,19 @@ import nextConfig from "../next.config.ts";
 import sitemap from "../app/sitemap.ts";
 import { contactBody } from "../app/_site/behaviors/register.js";
 import { siteMetadata } from "../app/_site/metadata.ts";
-import { sitePages } from "../app/_site/pages.ts";
+import { heldPages, openPages, sitePages, spanishSite } from "../app/_site/pages.ts";
 import { LANGUAGES, validateProgramInterest } from "../app/lib/program-interest.ts";
 import { publications } from "../app/lib/publications.ts";
 import { pages, words } from "./helpers/site.mjs";
 
 const origin = "https://health.sozorockfoundation.org";
 const file = (path) => new URL(`../${path}`, import.meta.url);
-const every = Object.entries(pages);
+const every = openPages.map((name) => [name, pages[name]]);
 const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));
 const byPath = Object.fromEntries(Object.entries(sitePages).map(([name, page]) => [page.path, name]));
 
 test("each page has an address that opens it, one main heading and its own words for search", () => {
-  assert.equal(every.length, 20);
+  assert.equal(every.length + heldPages.length, 20);
   const seen = new Set();
   for (const [name, html] of every) {
     const page = sitePages[name];
@@ -93,12 +93,16 @@ test("each page describes itself to search engines and AI assistants in valid li
   }
 });
 
-test("the sitemap lists every page, with its other language", () => {
+test("the sitemap lists every open page, with its other language when readers can open it", () => {
   const entries = sitemap();
-  assert.deepEqual(entries.map(({ url }) => url).sort(), Object.values(sitePages).map(({ path }) => (path === "/" ? origin : origin + path)).sort());
-  for (const page of Object.values(sitePages)) {
+  assert.deepEqual(entries.map(({ url }) => url).sort(), openPages.map((name) => sitePages[name]).map(({ path }) => (path === "/" ? origin : origin + path)).sort());
+  for (const page of openPages.map((name) => sitePages[name])) {
     if (!page.alt) continue;
     assert.equal(sitePages[sitePages[page.alt].alt], page);
+    if (sitePages[page.alt].held) {
+      assert.equal(siteMetadata(byPath[page.path]).alternates.languages, undefined);
+      continue;
+    }
     const languages = siteMetadata(byPath[page.path]).alternates.languages;
     assert.deepEqual(languages, siteMetadata(page.alt).alternates.languages);
     const entry = entries.find(({ url }) => url === (page.path === "/" ? origin : origin + page.path));
@@ -118,7 +122,22 @@ test("addresses from the earlier site lead to a page that exists", async () => {
       for (const source of [`/publications/${name}`, `/publications/${name}/access`]) assert.equal(to(source).destination, canonicalUrl);
     }
   }
-  for (const rule of redirects) assert.equal(rule.permanent, true);
+  const held = heldPages.map(({ from }) => from);
+  for (const rule of redirects) assert.equal(rule.permanent, !held.includes(rule.source), rule.source);
+});
+
+test("a Spanish page waiting for its reader leads to the same page in English, and nothing links to it", async () => {
+  const redirects = await nextConfig.redirects();
+  for (const { from, to } of heldPages) {
+    assert.equal(redirects.find((rule) => rule.source === from).destination, to);
+    assert.ok(openPages.includes(byPath[to]), to);
+    for (const [name, html] of every) assert.ok(!html.includes(`href="${from}"`) && !html.includes(`href="${from}#`), `${name}: ${from}`);
+  }
+  if (spanishSite) return;
+  for (const [name, html] of every.filter(([name]) => sitePages[name].lang === "es")) {
+    assert.match(html, /<main[^>]* lang="es"/, name);
+    assert.match(html, /<div class="p-legal" lang="en">/, name);
+  }
 });
 
 const answers = { name: "Alex Example", email: "alex@example.org", phone: "", place: "Albany", county: "Albany", choice: 0, detail: "County health department", note: "", language: "Spanish", website: "" };
