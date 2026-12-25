@@ -32,7 +32,7 @@ export default function tools() {
         ([e], o) => {
           if (!e.isIntersecting) return;
           o.disconnect();
-          src(walk, "room");
+          src(walk, "room-2");
           walk.addEventListener("playing", () => walk.classList.add("on"), { once: true });
           walk.addEventListener("ended", () => {
             done();

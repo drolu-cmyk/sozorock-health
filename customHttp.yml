@@ -1,0 +1,18 @@
+# Amplify Hosting reads this file from the root of the repository.
+# The pictures, films and fonts of the public site stay in a visitor's browser for a week, so a second page or visit
+# does not download them again. When you change one of these files, give it a new name so everyone gets the new one.
+applications:
+  - appRoot: apps/public-site
+    customHeaders:
+      - pattern: '/site/i/**'
+        headers:
+          - key: 'Cache-Control'
+            value: 'public, max-age=604800, stale-while-revalidate=2592000'
+      - pattern: '/site/m/**'
+        headers:
+          - key: 'Cache-Control'
+            value: 'public, max-age=604800, stale-while-revalidate=2592000'
+      - pattern: '/site/f/**'
+        headers:
+          - key: 'Cache-Control'
+            value: 'public, max-age=604800, stale-while-revalidate=2592000'
