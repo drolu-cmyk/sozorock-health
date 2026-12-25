@@ -30,4 +30,4 @@ export const pages = Object.fromEntries(
   ]),
 );
 export const words = (html) =>
-  html.replace(/<(script|style|noscript)[\s\S]*?<\/\1>/g, " ").replace(/<sup>®<\/sup>/g, "®").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
+  html.replace(/<(script|style|noscript)[\s\S]*?<\/\1>/g, " ").replace(/<sup>®<\/sup>/g, "®").replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ");
