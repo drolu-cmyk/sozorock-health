@@ -302,14 +302,14 @@ jobs:
           test "$contact_status" = '202'
           jq -e '.accepted == true' /tmp/contact-smoke.json >/dev/null
 
-          publication_status="$(curl --proto '=https' --tlsv1.2 --silent --show-error --output /tmp/publication-smoke.json --write-out '%{http_code}' \
+          # The report sign-up is switched off, so it must refuse the request.
+          publication_status="$(curl --proto '=https' --tlsv1.2 --silent --show-error --output /dev/null --write-out '%{http_code}' \
             --request POST \
             --header "Origin: $origin" \
             --header 'Content-Type: application/json' \
-            --data '{"firstName":"Foundation","lastName":"Release","email":"success@simulator.amazonses.com","organization":"SozoRock Foundation release check","sector":"Foundation or funder","cityOrRegion":"Albany","state":"New York","country":"United States","reason":"Synthetic production verification for controlled publication access delivery.","deliveryConsent":true,"updatesConsent":false,"website":""}' \
+            --data '{}' \
             "$origin/api/publications/access/health-systems-assurance-volume-1")"
-          test "$publication_status" = '202'
-          jq -e '.accepted == true and .verificationSent == true and (has("downloadUrl") | not)' /tmp/publication-smoke.json >/dev/null
+          test "$publication_status" = '410'
 
           smoke_username="foundation-ops-smoke-${RELEASE_SHA:0:12}@sozorockfoundation.org"
           smoke_password="$(openssl rand -base64 24)!Aa1"

@@ -92,51 +92,8 @@ jobs:
           test -n "$PUBLICATION_HASH_SALT"
           test -n "$SES_IDENTITY_ARN"
 
-          # Email verification is the authorization gate for publication access.
-          if [[ "$PUBLICATION_EMAIL_PROVIDER" == "google" ]]; then
-            node scripts/verify-google-publication-mail.mjs
-            mail_delivery_ready=true
-            publication_smoke_email="$PUBLICATION_EMAIL_FROM"
-          elif [[ "$PUBLICATION_EMAIL_PROVIDER" == "ses" ]]; then
-            # Email verification is the authorization gate for publication access.
-            ses_account=$(aws sesv2 get-account --region "${AWS_REGION:-us-east-1}" --output json)
-            ses_production_access=$(jq -r '.ProductionAccessEnabled // false' <<<"$ses_account")
-            if [[ "$ses_production_access" != "true" ]]; then
-              ses_review_action=$(node scripts/ses-production-review.mjs <<<"$ses_account")
-              if [[ "$ses_review_action" != "REQUEST" ]]; then
-                echo "Amazon SES production access is unavailable; account review state: $ses_review_action."
-                echo "Review the existing SES production-access request in us-east-1. No duplicate request was submitted."
-                exit 1
-              fi
-              echo "Amazon SES production access is not enabled in ${AWS_REGION:-us-east-1}; submitting a transactional production-access request."
-              aws sesv2 put-account-details \
-                --region "${AWS_REGION:-us-east-1}" \
-                --mail-type TRANSACTIONAL \
-                --website-url "$PUBLIC_SITE_URL" \
-                --contact-language EN \
-                --additional-contact-email-addresses "$CONTACT_EMAIL" \
-                --use-case-description "SozoRock Health sends low-volume transactional verification emails only after a visitor requests a Foundation publication. Verification is required before a secure publication access session is created. Each verification link is single use and expires after 30 minutes. Marketing updates are separate and optional." \
-                --production-access-enabled || true
-              ses_account=$(aws sesv2 get-account --region "${AWS_REGION:-us-east-1}" --output json)
-              ses_production_access=$(jq -r '.ProductionAccessEnabled // false' <<<"$ses_account")
-            fi
-            if [[ "$ses_production_access" != "true" ]]; then
-              echo "Amazon SES production access remains unavailable; refusing to release a publication flow that requires email verification."
-              exit 1
-            fi
-            ses_sending_enabled=$(jq -r '.SendingEnabled // false' <<<"$ses_account")
-            if [[ "$ses_sending_enabled" != "true" ]]; then
-              echo "Amazon SES sending is disabled; refusing to release a publication flow that requires email verification."
-              exit 1
-            fi
-            ses_delivery_ready=true
-            echo "SES_DELIVERY_READY=true" >> "$GITHUB_ENV"
-            mail_delivery_ready="$ses_delivery_ready"
-            publication_smoke_email='success@simulator.amazonses.com'
-          else
-            echo "Unsupported publication email provider."
-            exit 1
-          fi
+          # Reports open without a sign-up, so a release sends no email and needs no mail sign-in.
+          # Restore the mail readiness check together with the sign-up route (see infrastructure/PUBLICATION-GOOGLE-MAIL.md).
 
           if find apps/public-site/public/publications -type f -name '*.pdf' -print -quit | grep -q .; then
             echo "Publication PDFs must never be stored beneath the public web root."
@@ -414,23 +371,19 @@ jobs:
               ;;
           esac
 
-          jq --arg email "$publication_smoke_email" '.email = $email' <<'JSON' > "$RUNNER_TEMP/publication-smoke.json"
-          {"firstName":"Release","lastName":"Smoke","email":"success@simulator.amazonses.com","organization":"SozoRock Health release check","sector":"Community organization","cityOrRegion":"Albany","state":"New York","country":"United States","reason":"Synthetic production verification for publication access delivery.","deliveryConsent":true,"updatesConsent":false,"website":""}
-          JSON
+          # The report sign-up is switched off: it must refuse a request, store nothing and open no session.
           access_headers=$(mktemp)
-          access_body=$(mktemp)
-          access_status=$(curl --proto '=https' --tlsv1.2 --silent --show-error --dump-header "$access_headers" --output "$access_body" --write-out '%{http_code}' \
+          access_status=$(curl --proto '=https' --tlsv1.2 --silent --show-error --dump-header "$access_headers" --output /dev/null --write-out '%{http_code}' \
             --request POST \
             --header "Origin: $origin" \
             --header 'Content-Type: application/json' \
-            --data-binary "@$RUNNER_TEMP/publication-smoke.json" \
+            --data '{}' \
             "$origin/api/publications/access/$publication_slug")
-          test "$access_status" = "202"
-          jq -e 'type == "object" and .accepted == true and .verificationSent == true and (has("accessGranted") | not) and (has("downloadUrl") | not)' "$access_body" >/dev/null
+          test "$access_status" = "410"
           grep -Eqi '^cache-control:.*no-store' "$access_headers"
           grep -Eqi '^referrer-policy:[[:space:]]*no-referrer' "$access_headers"
           if grep -Eqi '^set-cookie:.*__Host-srh_publication_access=' "$access_headers"; then
-            echo "Form submission must not issue a publication access cookie before email verification."
+            echo "A retired sign-up must not issue a publication access cookie."
             exit 1
           fi
 
@@ -493,13 +446,12 @@ jobs:
             echo "- Release SHA: $(git rev-parse HEAD)"
             echo "- Amplify release job: $job_id"
             echo "- Production origin: $origin"
-            echo "- Publication route: 200"
+            echo "- Publication route: 308 to the Foundation site"
             echo "- Host/origin spoof rejection: 403"
             echo "- Canonical publication event: $same_origin_status (204 accepted; 429 requires the exact throttle header and body contract)"
             echo "- Publication intelligence index: $publication_intelligence_index_status"
-            echo "- Synthetic publication access request: 202 with required verification email and no access session"
+            echo "- Publication sign-up: 410, switched off"
             echo "- Pre-verification publication download: 303 rejected"
-            echo "- Publication verification delivery ready ($PUBLICATION_EMAIL_PROVIDER): $mail_delivery_ready"
             echo "- Verification redirect: 303, no-store, no-referrer, verifier in HttpOnly Secure SameSite=Lax cookie"
             echo "- Unauthorized download: 303, no-store, no-referrer"
             echo "- Workspace query capability rejected: 404"

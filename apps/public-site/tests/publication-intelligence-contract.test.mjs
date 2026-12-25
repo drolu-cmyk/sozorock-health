@@ -87,14 +87,11 @@ test("publication intelligence is queryable only through the protected index and
   assert.match(intelligenceRoute, /Cache-Control": "private, no-store"/);
 });
 
-test("production release proves the intelligence index and valid structured location", () => {
+test("production release proves the intelligence index", () => {
   assert.match(deployWorkflow, /PublicationIntelligenceQuery/);
   assert.match(deployWorkflow, /index\(\"dynamodb:Query\"\)/);
   assert.match(deployWorkflow, /PublicationIntelligence'\]\.IndexStatus/);
   assert.match(deployWorkflow, /publication_intelligence_index_status/);
-  assert.match(deployWorkflow, /\"cityOrRegion\":\"Albany\"/);
-  assert.match(deployWorkflow, /\"state\":\"New York\"/);
-  assert.doesNotMatch(deployWorkflow, /\"state\":\"Synthetic State\"/);
 });
 
 test("privacy notice discloses publication attribution and quality indicators", () => {

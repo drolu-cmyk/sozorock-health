@@ -1,5 +1,9 @@
 # Google Workspace publication delivery
 
+**Switched off on December 25, 2026.** Reports are free to read on the Foundation site with no sign-up. `/api/publications/access/*` answers 410, and the Deploy workflow no longer checks the mail sign-in, because nothing on the site sends mail through it. Stored requests, the mailbox, the saved credential and the AWS resources are unchanged. To bring the sign-up back, revert the change that switched it off: it restores the route and its release check together. Verify the mail sign-in first.
+
+The rest of this page describes the flow as it worked before that date.
+
 The Foundation publication flow uses the existing Health publication API, pending email verification, short-lived tokens and private S3 files. This change does not redesign Health or Place Intelligence.
 
 ## Configuration
